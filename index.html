@@ -1,4116 +1,1104 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Plataforma educacional de Física e Óptica com conteúdos, simuladores, vídeos e quiz."
-    >
-
-    <title>Física & Óptica — Plataforma de Estudos</title>
-
-
-    <!-- =========================================================
-         FONTES
-    ========================================================== -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-
-    <style>
-
-        /* =========================================================
-           VARIÁVEIS
-        ========================================================== */
-
-        :root {
-
-            --bg: #070b14;
-            --bg-secondary: #0c1220;
-            --card: rgba(17, 25, 40, 0.85);
-            --card-hover: rgba(24, 36, 57, 0.95);
-            --element: #172235;
-
-            --primary: #38bdf8;
-            --primary-dark: #0284c7;
-            --secondary: #8b5cf6;
-
-            --success: #22c55e;
-            --danger: #ef4444;
-            --warning: #f59e0b;
-
-            --text: #f8fafc;
-            --muted: #94a3b8;
-
-            --border: rgba(148, 163, 184, 0.16);
-
-            --shadow:
-                0 20px 60px rgba(0, 0, 0, 0.35);
-
-            --glow:
-                0 0 35px rgba(56, 189, 248, 0.12);
-
-            --radius: 18px;
-
-            --transition: all 0.25s ease;
-        }
-
-
-        /* =========================================================
-           TEMA CLARO
-        ========================================================== */
-
-        [data-theme="light"] {
-
-            --bg: #eef5fb;
-            --bg-secondary: #e2edf7;
-            --card: rgba(255, 255, 255, 0.90);
-            --card-hover: #ffffff;
-            --element: #e7f0f8;
-
-            --primary: #0284c7;
-            --primary-dark: #0369a1;
-            --secondary: #7c3aed;
-
-            --success: #16a34a;
-            --danger: #dc2626;
-            --warning: #d97706;
-
-            --text: #0f172a;
-            --muted: #475569;
-
-            --border: rgba(15, 23, 42, 0.10);
-
-            --shadow:
-                0 20px 60px rgba(15, 23, 42, 0.10);
-
-            --glow:
-                0 0 35px rgba(2, 132, 199, 0.10);
-        }
-
-
-        /* =========================================================
-           RESET
-        ========================================================== */
-
-        * {
-
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-
-        html {
-
-            scroll-behavior: smooth;
-        }
-
-
-        body {
-
-            font-family:
-                'Inter',
-                sans-serif;
-
-            background: var(--bg);
-
-            color: var(--text);
-
-            min-height: 100vh;
-
-            line-height: 1.6;
-
-            overflow-x: hidden;
-
-            transition:
-                background .3s ease,
-                color .3s ease;
-        }
-
-
-        button,
-        input,
-        textarea,
-        select {
-
-            font-family: inherit;
-        }
-
-
-        button {
-
-            -webkit-tap-highlight-color: transparent;
-        }
-
-
-        /* =========================================================
-           FUNDO DECORATIVO
-        ========================================================== */
-
-        body::before {
-
-            content: "";
-
-            position: fixed;
-
-            width: 500px;
-            height: 500px;
-
-            top: -200px;
-            left: -150px;
-
-            background:
-                radial-gradient(
-                    circle,
-                    rgba(56, 189, 248, 0.15),
-                    transparent 70%
-                );
-
-            pointer-events: none;
-
-            z-index: -1;
-
-            animation:
-                floatGlow 8s ease-in-out infinite;
-        }
-
-
-        body::after {
-
-            content: "";
-
-            position: fixed;
-
-            width: 500px;
-            height: 500px;
-
-            right: -200px;
-            bottom: -200px;
-
-            background:
-                radial-gradient(
-                    circle,
-                    rgba(139, 92, 246, 0.12),
-                    transparent 70%
-                );
-
-            pointer-events: none;
-
-            z-index: -1;
-
-            animation:
-                floatGlow 10s ease-in-out infinite reverse;
-        }
-
-
-        @keyframes floatGlow {
-
-            0%,
-            100% {
-
-                transform:
-                    translate(0, 0)
-                    scale(1);
-            }
-
-            50% {
-
-                transform:
-                    translate(30px, -20px)
-                    scale(1.08);
-            }
-        }
-
-
-        /* =========================================================
-           NAVBAR
-        ========================================================== */
-
-        .navbar {
-
-            position: sticky;
-
-            top: 0;
-
-            z-index: 1000;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            padding: 16px 5%;
-
-            background:
-                rgba(7, 11, 20, 0.78);
-
-            backdrop-filter: blur(18px);
-
-            -webkit-backdrop-filter: blur(18px);
-
-            border-bottom:
-                1px solid var(--border);
-        }
-
-
-        [data-theme="light"] .navbar {
-
-            background:
-                rgba(255, 255, 255, 0.78);
-        }
-
-
-        .logo {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-            font-family:
-                'Space Grotesk',
-                sans-serif;
-
-            font-size: 1.25rem;
-
-            font-weight: 700;
-        }
-
-
-        .logo-icon {
-
-            width: 42px;
-            height: 42px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 12px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--primary),
-                    var(--secondary)
-                );
-
-            box-shadow:
-                0 0 25px
-                rgba(56, 189, 248, 0.25);
-
-            font-size: 1.3rem;
-
-            transition:
-                transform .3s ease;
-        }
-
-
-        .logo:hover .logo-icon {
-
-            transform:
-                rotate(10deg)
-                scale(1.08);
-        }
-
-
-        .logo-text span {
-
-            color: var(--primary);
-        }
-
-
-        .theme-button {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 7px;
-
-            background: var(--element);
-
-            border:
-                1px solid var(--border);
-
-            color: var(--text);
-
-            padding: 9px 15px;
-
-            border-radius: 12px;
-
-            cursor: pointer;
-
-            font-weight: 600;
-
-            transition: var(--transition);
-        }
-
-
-        .theme-button:hover {
-
-            border-color: var(--primary);
-
-            transform: translateY(-2px);
-
-            box-shadow: var(--glow);
-        }
-
-
-        /* =========================================================
-           CONTAINER
-        ========================================================== */
-
-        .container {
-
-            width: min(1200px, 92%);
-
-            margin:
-                35px auto 80px;
-        }
-
-
-        /* =========================================================
-           HERO
-        ========================================================== */
-
-        .hero {
-
-            position: relative;
-
-            padding: 50px 45px;
-
-            margin-bottom: 30px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 26px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(56, 189, 248, 0.08),
-                    rgba(139, 92, 246, 0.08)
-                );
-
-            overflow: hidden;
-
-            box-shadow: var(--shadow);
-        }
-
-
-        .hero::before {
-
-            content: "⚛";
-
-            position: absolute;
-
-            right: 45px;
-            top: 20px;
-
-            font-size: 150px;
-
-            opacity: 0.035;
-
-            transform: rotate(15deg);
-
-            pointer-events: none;
-        }
-
-
-        .hero::after {
-
-            content: "";
-
-            position: absolute;
-
-            width: 200px;
-            height: 200px;
-
-            right: 180px;
-            bottom: -120px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(56, 189, 248, .08);
-
-            filter: blur(10px);
-
-            pointer-events: none;
-        }
-
-
-        .hero-badge {
-
-            display: inline-flex;
-
-            padding: 6px 12px;
-
-            border:
-                1px solid rgba(56, 189, 248, 0.3);
-
-            border-radius: 30px;
-
-            color: var(--primary);
-
-            background:
-                rgba(56, 189, 248, 0.07);
-
-            font-size: 0.78rem;
-
-            font-weight: 700;
-
-            margin-bottom: 15px;
-        }
-
-
-        .hero h1 {
-
-            font-family:
-                'Space Grotesk',
-                sans-serif;
-
-            font-size:
-                clamp(2rem, 5vw, 3.4rem);
-
-            line-height: 1.1;
-
-            margin-bottom: 15px;
-        }
-
-
-        .hero h1 span {
-
-            background:
-                linear-gradient(
-                    90deg,
-                    var(--primary),
-                    var(--secondary)
-                );
-
-            -webkit-background-clip: text;
-
-            -webkit-text-fill-color: transparent;
-        }
-
-
-        .hero p {
-
-            max-width: 720px;
-
-            color: var(--muted);
-
-            font-size: 1rem;
-
-            margin: 0;
-        }
-
-
-        /* =========================================================
-           NAVEGAÇÃO
-        ========================================================== */
-
-        .navigation-section {
-
-            margin-bottom: 22px;
-        }
-
-
-        .navigation-title {
-
-            font-size: 0.75rem;
-
-            text-transform: uppercase;
-
-            letter-spacing: 0.12em;
-
-            color: var(--muted);
-
-            font-weight: 700;
-
-            margin-bottom: 10px;
-        }
-
-
-        .tabs-nav {
-
-            display: flex;
-
-            gap: 8px;
-
-            overflow-x: auto;
-
-            padding: 5px 2px 12px;
-
-            scrollbar-width: thin;
-        }
-
-
-        .tabs-nav::-webkit-scrollbar {
-
-            height: 4px;
-        }
-
-
-        .tabs-nav::-webkit-scrollbar-thumb {
-
-            background: var(--primary);
-
-            border-radius: 20px;
-        }
-
-
-        .tab-button {
-
-            flex-shrink: 0;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 8px;
-
-            padding: 11px 16px;
-
-            border-radius: 12px;
-
-            border:
-                1px solid var(--border);
-
-            background: var(--card);
-
-            color: var(--muted);
-
-            cursor: pointer;
-
-            font-weight: 600;
-
-            font-size: 0.83rem;
-
-            transition:
-                all 0.25s ease;
-        }
-
-
-        .tab-button:hover {
-
-            color: var(--text);
-
-            border-color:
-                rgba(56, 189, 248, 0.5);
-
-            transform:
-                translateY(-2px);
-        }
-
-
-        .tab-button.active {
-
-            color: white;
-
-            border-color: transparent;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--primary-dark),
-                    var(--secondary)
-                );
-
-            box-shadow:
-                0 8px 25px
-                rgba(56, 189, 248, 0.18);
-        }
-
-
-        /* =========================================================
-           PROGRESSO
-        ========================================================== */
-
-        .progress-box {
-
-            margin-bottom: 22px;
-        }
-
-
-        .progress-info {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            color: var(--muted);
-
-            font-size: 0.78rem;
-
-            margin-bottom: 6px;
-        }
-
-
-        .progress {
-
-            height: 5px;
-
-            background: var(--element);
-
-            border-radius: 20px;
-
-            overflow: hidden;
-        }
-
-
-        .progress-fill {
-
-            width: 12.5%;
-
-            height: 100%;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    var(--primary),
-                    var(--secondary)
-                );
-
-            border-radius: 20px;
-
-            transition:
-                width 0.35s ease;
-        }
-
-
-        /* =========================================================
-           PAINÉIS
-        ========================================================== */
-
-        .tab-panel {
-
-            display: none;
-
-            padding: 35px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 22px;
-
-            background: var(--card);
-
-            box-shadow: var(--shadow);
-
-            backdrop-filter: blur(15px);
-
-            animation:
-                panelIn 0.35s ease;
-        }
-
-
-        .tab-panel.active {
-
-            display: block;
-        }
-
-
-        @keyframes panelIn {
-
-            from {
-
-                opacity: 0;
-
-                transform:
-                    translateY(12px);
-            }
-
-            to {
-
-                opacity: 1;
-
-                transform:
-                    translateY(0);
-            }
-        }
-
-
-        .section-title {
-
-            font-family:
-                'Space Grotesk',
-                sans-serif;
-
-            color: var(--text);
-
-            font-size: 1.8rem;
-
-            margin-bottom: 8px;
-        }
-
-
-        .section-title span {
-
-            color: var(--primary);
-        }
-
-
-        .section-description {
-
-            color: var(--muted);
-
-            margin-bottom: 25px;
-        }
-
-
-        /* =========================================================
-           CARDS
-        ========================================================== */
-
-        .cards {
-
-            display: grid;
-
-            grid-template-columns:
-                repeat(
-                    auto-fit,
-                    minmax(220px, 1fr)
-                );
-
-            gap: 16px;
-
-            margin: 22px 0;
-        }
-
-
-        .card {
-
-            position: relative;
-
-            padding: 22px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 16px;
-
-            background:
-                rgba(23, 34, 53, 0.6);
-
-            transition:
-                all 0.25s ease;
-
-            overflow: hidden;
-        }
-
-
-        [data-theme="light"] .card {
-
-            background:
-                rgba(231, 240, 248, 0.65);
-        }
-
-
-        .card::before {
-
-            content: "";
-
-            position: absolute;
-
-            width: 100px;
-            height: 100px;
-
-            right: -55px;
-            top: -55px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(56, 189, 248, .08);
-
-            transition: .3s;
-        }
-
-
-        .card:hover {
-
-            transform:
-                translateY(-5px);
-
-            border-color:
-                rgba(56, 189, 248, 0.35);
-
-            background:
-                var(--card-hover);
-
-            box-shadow:
-                var(--glow);
-        }
-
-
-        .card:hover::before {
-
-            transform:
-                scale(1.5);
-        }
-
-
-        .card-icon {
-
-            width: 45px;
-            height: 45px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 12px;
-
-            background:
-                rgba(56, 189, 248, 0.1);
-
-            margin-bottom: 15px;
-
-            font-size: 1.3rem;
-
-            transition: .3s;
-        }
-
-
-        .card:hover .card-icon {
-
-            transform:
-                scale(1.1)
-                rotate(3deg);
-
-            background:
-                rgba(56, 189, 248, .16);
-        }
-
-
-        .card h3 {
-
-            font-size: 1rem;
-
-            margin-bottom: 7px;
-        }
-
-
-        .card p {
-
-            color: var(--muted);
-
-            font-size: 0.88rem;
-
-            margin: 0;
-        }
-
-
-        /* =========================================================
-           ÁREA INTERATIVA
-        ========================================================== */
-
-        .interactive {
-
-            margin-top: 25px;
-
-            padding: 22px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 17px;
-
-            background:
-                var(--bg-secondary);
-
-            position: relative;
-
-            overflow: hidden;
-        }
-
-
-        .interactive::before {
-
-            content: "";
-
-            position: absolute;
-
-            width: 160px;
-            height: 160px;
-
-            right: -80px;
-            top: -80px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(56, 189, 248, .06);
-
-            pointer-events: none;
-        }
-
-
-        .interactive-header {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            margin-bottom: 16px;
-        }
-
-
-        .interactive-header h3 {
-
-            font-size: 1rem;
-        }
-
-
-        .controls {
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 8px;
-
-            margin-bottom: 18px;
-        }
-
-
-        .control-button {
-
-            border:
-                1px solid var(--border);
-
-            background:
-                var(--element);
-
-            color: var(--muted);
-
-            padding: 9px 13px;
-
-            border-radius: 9px;
-
-            cursor: pointer;
-
-            font-size: 0.82rem;
-
-            font-weight: 600;
-
-            transition: .2s;
-        }
-
-
-        .control-button:hover {
-
-            color: var(--text);
-
-            border-color:
-                var(--primary);
-
-            transform:
-                translateY(-1px);
-        }
-
-
-        .control-button.active {
-
-            color: white;
-
-            background:
-                var(--primary-dark);
-
-            border-color:
-                var(--primary);
-        }
-
-
-        /* =========================================================
-           SIMULADOR
-        ========================================================== */
-
-        .stage {
-
-            height: 190px;
-
-            border:
-                1px dashed var(--border);
-
-            border-radius: 13px;
-
-            background:
-                radial-gradient(
-                    circle at center,
-                    rgba(56, 189, 248, 0.05),
-                    transparent 60%
-                );
-
-            display: flex;
-
-            justify-content: center;
-
-            align-items: center;
-
-            overflow: hidden;
-
-            position: relative;
-        }
-
-
-        .rocket {
-
-            font-size: 4rem;
-
-            transition: .4s;
-
-            filter:
-                drop-shadow(
-                    0 0 12px
-                    rgba(56, 189, 248, .2)
-                );
-        }
-
-
-        .mirror-line {
-
-            height: 120px;
-
-            width: 8px;
-
-            border-radius: 10px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    #475569,
-                    #f8fafc,
-                    #64748b
-                );
-
-            box-shadow:
-                0 0 15px
-                rgba(255, 255, 255, 0.1);
-        }
-
-
-        .mirror-scene {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 60px;
-        }
-
-
-        /* =========================================================
-           CORES
-        ========================================================== */
-
-        .color-stage {
-
-            position: relative;
-        }
-
-
-        .color-ball {
-
-            width: 85px;
-            height: 85px;
-
-            border-radius: 50%;
-
-            background: #ef4444;
-
-            box-shadow:
-                0 0 40px
-                rgba(239, 68, 68, 0.4);
-
-            transition: .35s;
-
-            animation:
-                colorPulse 3s ease-in-out infinite;
-        }
-
-
-        @keyframes colorPulse {
-
-            0%,
-            100% {
-
-                transform:
-                    scale(1);
-            }
-
-            50% {
-
-                transform:
-                    scale(1.04);
-            }
-        }
-
-
-        /* =========================================================
-           FÓRMULA
-        ========================================================== */
-
-        .formula {
-
-            padding: 18px;
-
-            margin: 20px 0;
-
-            text-align: center;
-
-            border-radius: 13px;
-
-            border:
-                1px solid
-                rgba(56, 189, 248, 0.18);
-
-            background:
-                rgba(56, 189, 248, 0.05);
-
-            color: var(--primary);
-
-            font-weight: 700;
-        }
-
-
-        /* =========================================================
-           VÍDEOS
-        ========================================================== */
-
-        .videos-grid {
-
-            display: grid;
-
-            grid-template-columns:
-                repeat(
-                    3,
-                    minmax(0, 1fr)
-                );
-
-            gap: 22px;
-
-            margin-top: 28px;
-        }
-
-
-        .video-card {
-
-            position: relative;
-
-            overflow: hidden;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 20px;
-
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(23, 34, 53, .85),
-                    rgba(12, 18, 32, .95)
-                );
-
-            box-shadow:
-                0 15px 40px
-                rgba(0, 0, 0, .20);
-
-            transition:
-                transform .3s ease,
-                border-color .3s ease,
-                box-shadow .3s ease;
-        }
-
-
-        [data-theme="light"] .video-card {
-
-            background:
-                linear-gradient(
-                    145deg,
-                    #ffffff,
-                    #edf5fb
-                );
-        }
-
-
-        .video-card::before {
-
-            content: "";
-
-            position: absolute;
-
-            width: 180px;
-            height: 180px;
-
-            top: -100px;
-            right: -80px;
-
-            background:
-                radial-gradient(
-                    circle,
-                    rgba(56, 189, 248, .18),
-                    transparent 70%
-                );
-
-            pointer-events: none;
-
-            transition: .3s;
-        }
-
-
-        .video-card:hover {
-
-            transform:
-                translateY(-8px);
-
-            border-color:
-                rgba(56, 189, 248, .55);
-
-            box-shadow:
-                0 20px 50px
-                rgba(56, 189, 248, .13);
-        }
-
-
-        .video-card:hover::before {
-
-            transform:
-                scale(1.4);
-        }
-
-
-        /* =========================================================
-           CONTAINER DO VÍDEO
-        ========================================================== */
-
-        .video-container {
-
-            position: relative;
-
-            width: 100%;
-
-            aspect-ratio: 16 / 9;
-
-            overflow: hidden;
-
-            background: #000;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-        }
-
-
-        /* =========================================================
-           VÍDEO CORRIGIDO
-        ========================================================== */
-
-        .video-container video {
-
-            display: block;
-
-            width: 100%;
-
-            height: 100%;
-
-            /*
-                contain mantém a proporção original
-                e evita cortar o vídeo.
-            */
-
-            object-fit: contain;
-
-            background: #000;
-
-            /*
-                Evita filtros ou efeitos que possam
-                degradar a imagem.
-            */
-
-            image-rendering: auto;
-        }
-
-
-        /*
-            Quando o navegador coloca o vídeo em
-            tela cheia, deixamos ele ocupar toda
-            a área disponível sem deformar.
-        */
-
-        video:fullscreen {
-
-            width: 100vw;
-
-            height: 100vh;
-
-            object-fit: contain;
-
-            background: #000;
-        }
-
-
-        video:-webkit-full-screen {
-
-            width: 100vw;
-
-            height: 100vh;
-
-            object-fit: contain;
-
-            background: #000;
-        }
-
-
-        .video-info {
-
-            padding: 20px;
-        }
-
-
-        .video-number {
-
-            display: inline-block;
-
-            color: var(--primary);
-
-            font-size: .68rem;
-
-            font-weight: 800;
-
-            letter-spacing: .14em;
-
-            margin-bottom: 5px;
-        }
-
-
-        .video-info h3 {
-
-            font-family:
-                'Space Grotesk',
-                sans-serif;
-
-            font-size: 1.12rem;
-
-            margin: 2px 0 7px;
-        }
-
-
-        .video-info p {
-
-            color: var(--muted);
-
-            font-size: .82rem;
-
-            line-height: 1.55;
-
-            margin: 0;
-        }
-
-
-        /* =========================================================
-           INFORMAÇÃO DOS VÍDEOS
-        ========================================================== */
-
-        .video-tip {
-
-            margin-top: 22px;
-
-            padding: 17px 18px;
-
-            border:
-                1px solid
-                rgba(56, 189, 248, .2);
-
-            border-radius: 14px;
-
-            background:
-                rgba(56, 189, 248, .05);
-
-            color: var(--muted);
-
-            font-size: .82rem;
-        }
-
-
-        .video-tip strong {
-
-            color: var(--primary);
-        }
-
-
-        .video-tip code {
-
-            padding: 3px 7px;
-
-            border-radius: 6px;
-
-            background: var(--element);
-
-            color: var(--primary);
-
-            font-family: monospace;
-
-            font-size: .8rem;
-        }
-
-
-        /* =========================================================
-           FIBRA ÓPTICA
-        ========================================================== */
-
-        .fiber-container {
-
-            width: 85%;
-
-            height: 45px;
-
-            border-radius: 30px;
-
-            border: 5px solid #64748b;
-
-            background: #172235;
-
-            overflow: hidden;
-
-            position: relative;
-
-            box-shadow:
-                inset 0 0 15px
-                rgba(0, 0, 0, .3);
-        }
-
-
-        .fiber-light {
-
-            position: absolute;
-
-            left: -30px;
-            top: 7px;
-
-            width: 20px;
-            height: 20px;
-
-            border-radius: 50%;
-
-            background: #38bdf8;
-
-            box-shadow:
-                0 0 25px #38bdf8;
-
-            animation:
-                lightMove 2s linear infinite;
-        }
-
-
-        @keyframes lightMove {
-
-            0% {
-
-                transform:
-                    translateX(-30px);
-            }
-
-            100% {
-
-                transform:
-                    translateX(1100px);
-            }
-        }
-
-
-        /* =========================================================
-           QUIZ
-        ========================================================== */
-
-        .question {
-
-            padding: 20px;
-
-            margin-bottom: 15px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 15px;
-
-            background:
-                var(--bg-secondary);
-
-            transition: .25s;
-        }
-
-
-        .question:hover {
-
-            border-color:
-                rgba(56, 189, 248, .3);
-        }
-
-
-        .question-title {
-
-            color: var(--text);
-
-            margin-bottom: 12px;
-        }
-
-
-        .quiz-option {
-
-            display: block;
-
-            width: 100%;
-
-            text-align: left;
-
-            margin-top: 7px;
-        }
-
-
-        .quiz-option:disabled {
-
-            cursor: default;
-
-            opacity: .95;
-        }
-
-
-        .feedback {
-
-            display: none;
-
-            margin-top: 12px;
-
-            font-weight: 700;
-
-            font-size: 0.85rem;
-        }
-
-
-        /* =========================================================
-           BOTÕES DE NAVEGAÇÃO
-        ========================================================== */
-
-        .footer-nav {
-
-            display: flex;
-
-            justify-content: space-between;
-
-            gap: 10px;
-
-            margin-top: 30px;
-
-            padding-top: 20px;
-
-            border-top:
-                1px solid var(--border);
-        }
-
-
-        .nav-button {
-
-            border: none;
-
-            padding: 11px 17px;
-
-            border-radius: 10px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--primary-dark),
-                    var(--secondary)
-                );
-
-            color: white;
-
-            font-weight: 700;
-
-            cursor: pointer;
-
-            transition: .25s;
-        }
-
-
-        .nav-button:hover {
-
-            transform:
-                translateY(-2px);
-
-            box-shadow:
-                0 8px 20px
-                rgba(56, 189, 248, 0.2);
-        }
-
-
-        /* =========================================================
-           FOOTER
-        ========================================================== */
-
-        footer {
-
-            text-align: center;
-
-            color: var(--muted);
-
-            font-size: 0.8rem;
-
-            padding: 25px 0;
-        }
-
-
-        footer strong {
-
-            color: var(--primary);
-        }
-
-
-        /* =========================================================
-           RESPONSIVIDADE
-        ========================================================== */
-
-        @media (max-width: 1000px) {
-
-            .videos-grid {
-
-                grid-template-columns:
-                    repeat(
-                        2,
-                        minmax(0, 1fr)
-                    );
-            }
-        }
-
-
-        @media (max-width: 700px) {
-
-            .navbar {
-
-                padding:
-                    12px 4%;
-            }
-
-
-            .logo-text {
-
-                display: none;
-            }
-
-
-            .container {
-
-                width: 94%;
-
-                margin-top: 20px;
-            }
-
-
-            .hero {
-
-                padding:
-                    28px 22px;
-            }
-
-
-            .hero::before {
-
-                display: none;
-            }
-
-
-            .tab-panel {
-
-                padding:
-                    22px 17px;
-            }
-
-
-            .section-title {
-
-                font-size: 1.45rem;
-            }
-
-
-            .footer-nav {
-
-                flex-direction: column;
-            }
-
-
-            .nav-button {
-
-                width: 100%;
-            }
-
-
-            .videos-grid {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .mirror-scene {
-
-                gap: 30px;
-            }
-
-
-            .rocket {
-
-                font-size: 3rem;
-            }
-        }
-
-
-        @media (max-width: 420px) {
-
-            .theme-button span {
-
-                display: none;
-            }
-
-
-            .theme-button {
-
-                padding:
-                    10px 12px;
-            }
-
-
-            .hero h1 {
-
-                font-size: 2rem;
-            }
-
-
-            .controls {
-
-                flex-direction: column;
-            }
-
-
-            .control-button {
-
-                width: 100%;
-            }
-        }
-
-    </style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beta — Simulador de Profissões & Estudo Adaptativo</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-2: #192232;
+      --border: #27344a;
+      --text: #eef3fb;
+      --muted: #9fb0c9;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131c2e 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #06101c;
+    }
+
+    /* Hexágono */
+    .hex-wrap {
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+
+    svg.nen-hex {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .axis-hit { cursor: pointer; }
+
+    .info-box {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.87rem;
+    }
+
+    .info-box strong { color: var(--accent); }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .scale-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .scale-btn {
+      flex: 1;
+      padding: 7px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .scale-btn.active {
+      background: var(--accent);
+      color: #06101c;
+      border-color: var(--accent);
+    }
+
+    /* Seletor de profissão */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .chip.selected {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #bae6fd;
+      font-weight: 600;
+    }
+
+    .custom-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], select, textarea {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.89rem;
+    }
+
+    input[type="text"] { flex: 1; min-width: 190px; }
+    textarea { width: 100%; resize: vertical; }
+
+    /* Tabs de modo */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Blocos de estudo */
+    .study-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .study-grid { grid-template-columns: 1fr; }
+    }
+
+    .study-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .study-card h3 {
+      font-size: 0.94rem;
+      color: #e0f2fe;
+    }
+
+    .study-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.87rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .adaptive-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Cenas da simulação */
+    .scene-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .scene-card.locked { opacity: 0.5; }
+    .scene-card.done { border-color: rgba(34, 197, 94, 0.45); }
+
+    .scene-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .opt-btn.picked {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .feedback-note {
+      font-size: 0.86rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .good { border-color: rgba(34, 197, 94, 0.55); color: #bbf7d0; }
+    .warn { border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
+    .danger { border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
+
+    .verdict-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .verdict-row { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-
-
 <body>
-
-
-    <!-- =========================================================
-         NAVBAR
-    ========================================================== -->
-
-    <header class="navbar">
-
-        <div class="logo">
-
-            <div class="logo-icon">
-                ⚛️
-            </div>
-
-            <div class="logo-text">
-
-                Física & Óptica
-                <span>2026</span>
-
-            </div>
-
-        </div>
-
-
-        <button
-            class="theme-button"
-            id="theme-btn"
-            type="button">
-
-            🌙
-            <span>Modo escuro</span>
-
-        </button>
-
+  <div class="container">
+    <header>
+      <div>
+        <h1>Simulador de Profissões & Estudo Adaptativo (Beta)</h1>
+        <p>Experimente o conteúdo e a rotina real de uma profissão antes de investir meses nela — sem pressão e sem cara de prova.</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge">70% Adolescentes · 30% Adultos</span>
+        <span class="badge">Perfil Neutro por Sessão</span>
+      </div>
     </header>
 
-
-
-    <!-- =========================================================
-         CONTEÚDO
-    ========================================================== -->
-
-    <main class="container">
-
-
-        <!-- =====================================================
-             HERO
-        ===================================================== -->
-
-        <section class="hero">
-
-            <div class="hero-badge">
-                PLATAFORMA EDUCACIONAL
-            </div>
-
-            <h1>
-                Explore o mundo da
-                <span>Física e Óptica.</span>
-            </h1>
-
-            <p>
-                Aprenda os principais conceitos da óptica geométrica
-                através de conteúdos, simuladores, vídeos e exercícios
-                interativos.
-            </p>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             NAVEGAÇÃO
-        ===================================================== -->
-
-        <section class="navigation-section">
-
-            <div class="navigation-title">
-                Navegação dos conteúdos
-            </div>
-
-
-            <nav
-                class="tabs-nav"
-                id="tabs-nav">
-
-
-                <button
-                    class="tab-button active"
-                    data-tab="tab-0"
-                    type="button">
-
-                    🏠
-                    Início
-
-                </button>
-
-
-                <button
-                    class="tab-button"
-                    data-tab="tab-1"
-                    type="button">
-
-                    💡
-                    Imagens
-
-                </button>
-
-
-                <button
-                    class="tab-button"
-                    data-tab="tab-2"
-                    type="button">
-
-                    🪞
-                    Espelhos
-
-                </button>
-
-
-                <button
-                    class="tab-button"
-                    data-tab="tab-3"
-                    type="button">
-
-                    🎨
-                    Cores
-
-                </button>
-
-
-                <button
-                    class="tab-button"
-                    data-tab="tab-4"
-                    type="button">
-
-                    👁️
-                    Olho
-
-                </button>
-
-
-                <button
-                    class="tab-button"
-                    data-tab="tab-5"
-                    type="button">
-
-                    🔬
-                    Fibra Óptica
-
-                </button>
-
-
-                <button
-                    class="tab-button"
-                    data-tab="tab-6"
-                    type="button">
-
-                    🎬
-                    Vídeos
-
-                </button>
-
-
-                <button
-                    class="tab-button"
-                    data-tab="tab-7"
-                    type="button">
-
-                    📝
-                    Quiz
-
-                </button>
-
-            </nav>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             PROGRESSO
-        ===================================================== -->
-
-        <div class="progress-box">
-
-            <div class="progress-info">
-
-                <span id="progress-label">
-                    Início
-                </span>
-
-                <span id="progress-number">
-                    1 de 8
-                </span>
-
-            </div>
-
-
-            <div class="progress">
-
-                <div
-                    class="progress-fill"
-                    id="progress-fill">
-                </div>
-
-            </div>
-
+    <div class="grid-main">
+      <!-- COLUNA ESQUERDA: HEXÁGONO NEN (RIASEC) -->
+      <aside class="card">
+        <div class="card-title">
+          <span>1. Seu Mapa Nen (RIASEC)</span>
+          <button class="btn" id="toggleQuizBtn" type="button">Ajustar Perfil</button>
+        </div>
+        <p class="sub">
+          Começa neutro. O eixo mais alto adapta como os conteúdos de estudo da profissão aparecem para você.
+        </p>
+
+        <div id="quizContainer" class="quiz-box" hidden></div>
+
+        <div class="hex-wrap">
+          <svg class="nen-hex" id="nenHex" viewBox="-155 -145 310 290" aria-label="Hexágono RIASEC"></svg>
+          <div class="info-box" id="axisDetail"></div>
+        </div>
+      </aside>
+
+      <!-- COLUNA DIREITA: PROFISSÃO + SIMULAÇÃO DE CONTEÚDO + SIMULAÇÃO DO DIA A DIA -->
+      <main class="card">
+        <div class="card-title">
+          <span>2. Escolha ou Digite uma Profissão para Testar</span>
         </div>
 
-
-
-        <!-- =====================================================
-             ABA 0 — INÍCIO
-        ===================================================== -->
-
-        <section
-            class="tab-panel active"
-            id="tab-0">
-
-
-            <h2 class="section-title">
-
-                Bem-vindo à
-                <span>plataforma</span>
-
-            </h2>
-
-
-            <p class="section-description">
-
-                Escolha um dos conteúdos acima para começar
-                sua jornada pelo mundo da Física.
-
-            </p>
-
-
-            <div class="cards">
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        💡
-                    </div>
-
-                    <h3>
-                        Formação de Imagens
-                    </h3>
-
-                    <p>
-                        Entenda como reflexão e refração
-                        permitem a formação de imagens.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🪞
-                    </div>
-
-                    <h3>
-                        Espelhos
-                    </h3>
-
-                    <p>
-                        Estude espelhos planos, côncavos
-                        e convexos através de um simulador.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🎨
-                    </div>
-
-                    <h3>
-                        Cores e Luz
-                    </h3>
-
-                    <p>
-                        Descubra como a luz interage com
-                        diferentes objetos e cores.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🎬
-                    </div>
-
-                    <h3>
-                        Videoaulas
-                    </h3>
-
-                    <p>
-                        Assista às três videoaulas para
-                        complementar seus estudos.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="footer-nav">
-
-                <span></span>
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-1')"
-                    type="button">
-
-                    Começar estudos →
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             ABA 1 — IMAGENS
-        ===================================================== -->
-
-        <section
-            class="tab-panel"
-            id="tab-1">
-
-
-            <h2 class="section-title">
-
-                1. Formação e
-                <span>Uso de Imagens</span>
-
-            </h2>
-
-
-            <p class="section-description">
-
-                A luz pode interagir com diferentes materiais,
-                permitindo a formação de imagens reais e virtuais.
-
-            </p>
-
-
-            <div class="cards">
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        ↩️
-                    </div>
-
-                    <h3>
-                        Reflexão
-                    </h3>
-
-                    <p>
-                        A luz atinge uma superfície e retorna
-                        ao meio de origem.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        ↪️
-                    </div>
-
-                    <h3>
-                        Refração
-                    </h3>
-
-                    <p>
-                        A luz passa de um meio para outro,
-                        alterando sua velocidade e podendo
-                        alterar sua direção.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🎯
-                    </div>
-
-                    <h3>
-                        Imagem Real
-                    </h3>
-
-                    <p>
-                        Pode ser formada pelo encontro dos
-                        raios de luz e projetada em uma tela.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        👻
-                    </div>
-
-                    <h3>
-                        Imagem Virtual
-                    </h3>
-
-                    <p>
-                        É formada pelo prolongamento aparente
-                        dos raios luminosos.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="formula">
-
-                Lei da Reflexão:
-                &nbsp;
-                ângulo de incidência =
-                ângulo de reflexão
-
-            </div>
-
-
-            <div class="footer-nav">
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-0')"
-                    type="button">
-
-                    ← Voltar
-
-                </button>
-
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-2')"
-                    type="button">
-
-                    Próximo →
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             ABA 2 — ESPELHOS
-        ===================================================== -->
-
-        <section
-            class="tab-panel"
-            id="tab-2">
-
-
-            <h2 class="section-title">
-
-                2. <span>Espelhos</span>
-                e Reflexão
-
-            </h2>
-
-
-            <p class="section-description">
-
-                Experimente diferentes posições do objeto
-                e observe como as características da imagem mudam.
-
-            </p>
-
-
-            <div class="interactive">
-
-                <div class="interactive-header">
-
-                    <span>🔍</span>
-
-                    <h3>
-                        Simulador de Espelhos
-                    </h3>
-
-                </div>
-
-
-                <div
-                    class="controls"
-                    id="mirror-controls">
-
-
-                    <button
-                        class="control-button active"
-                        data-type="plane"
-                        type="button">
-
-                        Plano
-
-                    </button>
-
-
-                    <button
-                        class="control-button"
-                        data-type="concave-far"
-                        type="button">
-
-                        Convexo — afastado
-
-                    </button>
-
-
-                    <button
-                        class="control-button"
-                        data-type="concave-close"
-                        type="button">
-
-                        Côncavo — próximo
-
-                    </button>
-
-
-                    <button
-                        class="control-button"
-                        data-type="convex"
-                        type="button">
-
-                        Convexo
-
-                    </button>
-
-                </div>
-
-
-                <div class="stage">
-
-                    <div class="mirror-scene">
-
-                        <div
-                            class="rocket"
-                            id="mirror-object">
-
-                            🚀
-
-                        </div>
-
-
-                        <div class="mirror-line"></div>
-
-                    </div>
-
-                </div>
-
-
-                <p
-                    id="mirror-info"
-                    style="
-                        margin-top:15px;
-                        color:var(--muted);
-                    ">
-
-                    <strong>
-                        Espelho Plano:
-                    </strong>
-
-                    imagem virtual, direta e do mesmo tamanho.
-
-                </p>
-
-            </div>
-
-
-            <div class="cards">
-
-
-                <div class="card">
-
-                    <h3>
-                        🪞 Plano
-                    </h3>
-
-                    <p>
-                        Imagem virtual, direta e do mesmo tamanho.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <h3>
-                        🥣 Côncavo
-                    </h3>
-
-                    <p>
-                        Pode formar imagens reais ou virtuais
-                        dependendo da posição do objeto.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <h3>
-                        🔎 Côncavo
-                    </h3>
-
-                    <p>
-                        Forma imagens reduzidas e amplia
-                        o campo de visão.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="footer-nav">
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-1')"
-                    type="button">
-
-                    ← Anterior
-
-                </button>
-
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-3')"
-                    type="button">
-
-                    Próximo →
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             ABA 3 — CORES
-        ===================================================== -->
-
-        <section
-            class="tab-panel"
-            id="tab-3">
-
-
-            <h2 class="section-title">
-
-                3. <span>Cores</span> & Luz
-
-            </h2>
-
-
-            <p class="section-description">
-
-                A cor que percebemos depende da luz que chega
-                aos nossos olhos após interagir com o objeto.
-
-            </p>
-
-
-            <div class="interactive">
-
-                <div class="interactive-header">
-
-                    <span>🎨</span>
-
-                    <h3>
-                        Simulador de Cor Incidente
-                    </h3>
-
-                </div>
-
-
-                <div
-                    class="controls"
-                    id="color-controls">
-
-
-                    <button
-                        class="control-button active"
-                        data-color="white"
-                        type="button">
-
-                        ⚪ Luz branca
-
-                    </button>
-
-
-                    <button
-                        class="control-button"
-                        data-color="red"
-                        type="button">
-
-                        🔴 Luz vermelha
-
-                    </button>
-
-
-                    <button
-                        class="control-button"
-                        data-color="blue"
-                        type="button">
-
-                        🔵 Luz azul
-
-                    </button>
-
-                </div>
-
-
-                <div class="stage color-stage">
-
-                    <div
-                        class="color-ball"
-                        id="color-object">
-                    </div>
-
-                </div>
-
-
-                <p
-                    id="color-info"
-                    style="
-                        margin-top:15px;
-                        color:var(--muted);
-                    ">
-
-                    <strong>
-                        Luz branca:
-                    </strong>
-
-                    a maçã reflete principalmente a luz vermelha.
-
-                </p>
-
-            </div>
-
-
-            <div class="cards">
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🔴
-                    </div>
-
-                    <h3>
-                        Vermelho
-                    </h3>
-
-                    <p>
-                        Cor percebida quando a luz vermelha
-                        é refletida pelo objeto.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🔵
-                    </div>
-
-                    <h3>
-                        Azul
-                    </h3>
-
-                    <p>
-                        Possui frequência maior que a luz vermelha.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🌈
-                    </div>
-
-                    <h3>
-                        Espectro
-                    </h3>
-
-                    <p>
-                        A luz visível é formada por diferentes
-                        frequências eletromagnéticas.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="footer-nav">
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-2')"
-                    type="button">
-
-                    ← Anterior
-
-                </button>
-
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-4')"
-                    type="button">
-
-                    Próximo →
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             ABA 4 — OLHO
-        ===================================================== -->
-
-        <section
-            class="tab-panel"
-            id="tab-4">
-
-
-            <h2 class="section-title">
-
-                4. A Óptica do
-                <span>Olho Humano</span>
-
-            </h2>
-
-
-            <p class="section-description">
-
-                O olho humano utiliza diferentes estruturas
-                para captar e focalizar a luz.
-
-            </p>
-
-
-            <div class="cards">
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        👁️
-                    </div>
-
-                    <h3>
-                        Córnea
-                    </h3>
-
-                    <p>
-                        Estrutura transparente que contribui
-                        para a refração da luz.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🔍
-                    </div>
-
-                    <h3>
-                        Cristalino
-                    </h3>
-
-                    <p>
-                        Atua como uma lente convergente,
-                        ajudando a focalizar a imagem.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🎯
-                    </div>
-
-                    <h3>
-                        Retina
-                    </h3>
-
-                    <p>
-                        Região onde a imagem é formada
-                        e detectada pelos fotorreceptores.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <h3 style="margin-top:25px;">
-                Problemas de visão
-            </h3>
-
-
-            <div class="cards">
-
-
-                <div class="card">
-
-                    <h3>
-                        🔵 Miopia
-                    </h3>
-
-                    <p>
-                        A imagem tende a se formar antes da retina.
-                        É normalmente corrigida com lente divergente.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <h3>
-                        🟠 Hipermetropia
-                    </h3>
-
-                    <p>
-                        A imagem tende a se formar atrás da retina.
-                        É normalmente corrigida com lente convergente.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="footer-nav">
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-3')"
-                    type="button">
-
-                    ← Anterior
-
-                </button>
-
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-5')"
-                    type="button">
-
-                    Próximo →
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             ABA 5 — FIBRA
-        ===================================================== -->
-
-        <section
-            class="tab-panel"
-            id="tab-5">
-
-
-            <h2 class="section-title">
-
-                5. <span>Fibra Óptica</span>
-
-            </h2>
-
-
-            <p class="section-description">
-
-                A fibra óptica utiliza pulsos de luz para transmitir
-                informações em grandes velocidades.
-
-            </p>
-
-
-            <div class="cards">
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        💡
-                    </div>
-
-                    <h3>
-                        Núcleo
-                    </h3>
-
-                    <p>
-                        Região central por onde a luz se propaga.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        🛡️
-                    </div>
-
-                    <h3>
-                        Casca
-                    </h3>
-
-                    <p>
-                        Camada que envolve o núcleo e possui
-                        índice de refração diferente.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">
-                        ⚡
-                    </div>
-
-                    <h3>
-                        Velocidade
-                    </h3>
-
-                    <p>
-                        Permite transmitir grandes quantidades
-                        de informação rapidamente.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="interactive">
-
-                <div class="interactive-header">
-
-                    <span>🔬</span>
-
-                    <h3>
-                        Reflexão Total Interna
-                    </h3>
-
-                </div>
-
-
-                <div class="stage">
-
-                    <div class="fiber-container">
-
-                        <div class="fiber-light"></div>
-
-                    </div>
-
-                </div>
-
-
-                <p
-                    style="
-                        color:var(--muted);
-                        margin-top:15px;
-                    ">
-
-                    A luz pode permanecer confinada no núcleo
-                    devido ao fenômeno da reflexão total interna.
-
-                </p>
-
-            </div>
-
-
-            <div class="formula">
-
-                Reflexão Total Interna
-
-            </div>
-
-
-            <div class="footer-nav">
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-4')"
-                    type="button">
-
-                    ← Anterior
-
-                </button>
-
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-6')"
-                    type="button">
-
-                    Próximo → Vídeos
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             ABA 6 — VÍDEOS
-             SOMENTE OS 3 VÍDEOS
-        ========================================================== -->
-
-        <section
-            class="tab-panel"
-            id="tab-6">
-
-
-            <h2 class="section-title">
-
-                🎬 <span>Videoaulas</span>
-
-            </h2>
-
-
-            <p class="section-description">
-
-                Assista às três videoaulas para complementar
-                os conteúdos estudados na plataforma.
-
-            </p>
-
-
-            <div class="videos-grid">
-
-
-                <!-- =================================================
-                     VÍDEO 1
-                ================================================== -->
-
-                <article class="video-card">
-
-                    <div class="video-container">
-
-                        <video
-                            controls
-                            preload="metadata"
-                            playsinline
-                            width="1920"
-                            height="1080">
-
-                            <source
-                                src="WhatsApp Video 2026-09-01 at 09.36.33.mp4"
-                                type="video/mp4"
-                            >
-
-                            Seu navegador não suporta
-                            vídeos HTML5.
-
-                        </video>
-
-                    </div>
-
-
-                    <div class="video-info">
-
-                        <div class="video-number">
-                            AULA 01
-                        </div>
-
-                        <h3>
-                            Introdução à Óptica
-                        </h3>
-
-                        <p>
-                            Conceitos básicos sobre luz,
-                            reflexão e refração.
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-
-                <!-- =================================================
-                     VÍDEO 2
-                ================================================== -->
-
-                <article class="video-card">
-
-                    <div class="video-container">
-
-                        <video
-                            controls
-                            preload="metadata"
-                            playsinline
-                            width="1920"
-                            height="1080">
-
-                            <source
-                                src="WhatsApp Video 2026-09-01 at 09.36.45.mp4"
-                                type="video/mp4"
-                            >
-
-                            Seu navegador não suporta
-                            vídeos HTML5.
-
-                        </video>
-
-                    </div>
-
-
-                    <div class="video-info">
-
-                        <div class="video-number">
-                            AULA 02
-                        </div>
-
-                        <h3>
-                            Reflação
-                        </h3>
-
-                        <p>
-                            Entenda como acontece
-                            a refração da luz.
-                        </p>
-
-                    </div>
-
-                </article>
-
-
-
-                <!-- =================================================
-                     VÍDEO 3
-                ================================================== -->
-
-                <article class="video-card">
-
-                    <div class="video-container">
-
-                        <video
-                            controls
-                            preload="metadata"
-                            playsinline
-                            width="1920"
-                            height="1080">
-
-                            <source
-                                src="WhatsApp Video 2026-09-01 at 09.36.34.mp4"
-                                type="video/mp4"
-                            >
-
-                            Seu navegador não suporta
-                            vídeos HTML5.
-
-                        </video>
-
-                    </div>
-
-
-                    <div class="video-info">
-
-                        <div class="video-number">
-                            AULA 03
-                        </div>
-
-                        <h3>
-                            Cores e Luz
-                        </h3>
-
-                        <p>
-                            Aprenda como as cores são percebidas
-                            e como a luz interage com os objetos.
-                        </p>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-
-            <!-- =================================================
-                 AVISO — SEM PLAYERS EXTRAS
-            ================================================== -->
-
-            <div class="video-tip">
-
-                💡 <strong>Como colocar seus vídeos:</strong>
-
-                coloque os arquivos MP4 dentro da pasta
-                <code>videos</code> e altere o nome no atributo
-                <code>src</code> dos vídeos acima.
-
-            </div>
-
-
-            <div class="footer-nav">
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-5')"
-                    type="button">
-
-                    ← Fibra Óptica
-
-                </button>
-
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-7')"
-                    type="button">
-
-                    Ir para o Quiz →
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             ABA 7 — QUIZ
-        ===================================================== -->
-
-        <section
-            class="tab-panel"
-            id="tab-7">
-
-
-            <h2 class="section-title">
-
-                📝 <span>Quiz</span> de Avaliação
-
-            </h2>
-
-
-            <p class="section-description">
-
-                Teste seus conhecimentos sobre os conteúdos
-                estudados.
-
-            </p>
-
-
-            <!-- QUESTÃO 1 -->
-
-            <div
-                class="question"
-                data-correct="1">
-
-                <div class="question-title">
-
-                    <strong>
-                        1. Qual é uma característica do espelho convexo?
-                    </strong>
-
-                </div>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="0"
-                    type="button">
-
-                    A) Sempre forma imagens reais.
-
-                </button>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="1"
-                    type="button">
-
-                    B) Aumenta o campo de visão.
-
-                </button>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="2"
-                    type="button">
-
-                    C) Sempre aumenta o objeto.
-
-                </button>
-
-
-                <div class="feedback"></div>
-
-            </div>
-
-
-
-            <!-- QUESTÃO 2 -->
-
-            <div
-                class="question"
-                data-correct="0">
-
-                <div class="question-title">
-
-                    <strong>
-                        2. Qual lente é utilizada normalmente
-                        para corrigir a miopia?
-                    </strong>
-
-                </div>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="0"
-                    type="button">
-
-                    A) Lente divergente.
-
-                </button>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="1"
-                    type="button">
-
-                    B) Lente convergente.
-
-                </button>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="2"
-                    type="button">
-
-                    C) Espelho plano.
-
-                </button>
-
-
-                <div class="feedback"></div>
-
-            </div>
-
-
-
-            <!-- QUESTÃO 3 -->
-
-            <div
-                class="question"
-                data-correct="2">
-
-                <div class="question-title">
-
-                    <strong>
-                        3. Qual fenômeno é fundamental para
-                        o funcionamento das fibras ópticas?
-                    </strong>
-
-                </div>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="0"
-                    type="button">
-
-                    A) Absorção.
-
-                </button>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="1"
-                    type="button">
-
-                    B) Difração.
-
-                </button>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="2"
-                    type="button">
-
-                    C) Reflexão total interna.
-
-                </button>
-
-
-                <div class="feedback"></div>
-
-            </div>
-
-
-
-            <!-- QUESTÃO 4 -->
-
-            <div
-                class="question"
-                data-correct="1">
-
-                <div class="question-title">
-
-                    <strong>
-                        4. Qual estrutura do olho atua como
-                        uma lente convergente?
-                    </strong>
-
-                </div>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="0"
-                    type="button">
-
-                    A) Retina.
-
-                </button>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="1"
-                    type="button">
-
-                    B) Cristalino.
-
-                </button>
-
-
-                <button
-                    class="control-button quiz-option"
-                    data-index="2"
-                    type="button">
-
-                    C) Íris.
-
-                </button>
-
-
-                <div class="feedback"></div>
-
-            </div>
-
-
-            <div class="footer-nav">
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-6')"
-                    type="button">
-
-                    ← Vídeos
-
-                </button>
-
-
-                <button
-                    class="nav-button"
-                    onclick="switchTab('tab-0')"
-                    type="button">
-
-                    🏠 Voltar ao início
-
-                </button>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-
-    <!-- =========================================================
-         FOOTER
-    ========================================================== -->
-
-    <footer>
-
-        Plataforma de
-        <strong>Física & Óptica</strong>
-        © 2026
-
-    </footer>
-
-
-
-    <!-- =========================================================
-         JAVASCRIPT
-    ========================================================== -->
-
-    <script>
-
-        /* =========================================================
-           SISTEMA DE ABAS
-        ========================================================== */
-
-        const tabButtons =
-            document.querySelectorAll(
-                '.tab-button'
-            );
-
-
-        const tabPanels =
-            document.querySelectorAll(
-                '.tab-panel'
-            );
-
-
-        function switchTab(tabId) {
-
-            tabButtons.forEach(button => {
-
-                button.classList.remove(
-                    'active'
-                );
-
-            });
-
-
-            tabPanels.forEach(panel => {
-
-                panel.classList.remove(
-                    'active'
-                );
-
-            });
-
-
-            const selectedButton =
-                document.querySelector(
-                    `.tab-button[data-tab="${tabId}"]`
-                );
-
-
-            const selectedPanel =
-                document.getElementById(tabId);
-
-
-            if (selectedButton) {
-
-                selectedButton.classList.add(
-                    'active'
-                );
-
+        <div class="chips" id="professionChips"></div>
+
+        <div class="custom-row">
+          <input type="text" id="customProfInput" placeholder="Ou digite qualquer profissão (ex.: Engenheiro Biomédico, Roteirista...)" />
+          <select id="customAxisSelect" aria-label="Eixo principal da profissão">
+            <option value="I">Eixo I · Investigativo</option>
+            <option value="E">Eixo E · Empreendedor</option>
+            <option value="R">Eixo R · Realista</option>
+            <option value="S">Eixo S · Social</option>
+            <option value="A">Eixo A · Artístico</option>
+            <option value="C">Eixo C · Convencional</option>
+          </select>
+          <button class="btn btn-primary" id="loadCustomProfBtn" type="button">Gerar Simulação</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" id="tabDayBtn" type="button">Simulação do Dia a Dia (3 Cenas)</button>
+          <button class="tab-btn" id="tabContentBtn" type="button">Conteúdo da Profissão (Base → Especialista)</button>
+        </div>
+
+        <!-- MODO A: SIMULAÇÃO DO DIA A DIA -->
+        <section id="daySimSection" style="display: grid; gap: 12px;"></section>
+
+        <!-- MODO B: SIMULAÇÃO DOS CONTEÚDOS DE ESTUDO -->
+        <section id="contentSimSection" style="display: none; gap: 12px;"></section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const AXES = [
+      {
+        code: "I",
+        name: "Investigativo",
+        studyStyle: "Comece entendendo o 'porquê' técnico, desmontando sistemas reais e testando hipóteses antes de decorar regras.",
+        desc: "Curiosidade analítica, investigação de causas e solução de problemas complexos."
+      },
+      {
+        code: "E",
+        name: "Empreendedor",
+        studyStyle: "Estude aplicando cada conceito em um mini-projeto próprio ou resolvendo um problema real de mercado/pessoas.",
+        desc: "Iniciativa, visão estratégica, tomada de decisão e liderança de ideias."
+      },
+      {
+        code: "R",
+        name: "Realista",
+        studyStyle: "Vá direto para ferramentas concretas, protótipos físicos/digitais e prática manual antes da teoria longa.",
+        desc: "Mão na massa, construção tangível, testes técnicos e resultados visíveis."
+      },
+      {
+        code: "S",
+        name: "Social",
+        studyStyle: "Aprenda por casos humanos reais, impacto na vida das pessoas e explicando o conteúdo em voz alta.",
+        desc: "Escuta ativa, ensino, desenvolvimento humano e colaboração."
+      },
+      {
+        code: "A",
+        name: "Artístico",
+        studyStyle: "Explore referências visuais, narrativas e criação autoral antes de entrar nas normas técnicas.",
+        desc: "Expressão criativa, design, estética e soluções fora do padrão."
+      },
+      {
+        code: "C",
+        name: "Convencional",
+        studyStyle: "Organize em checklists curtos, padrões claros e metas objetivas com início, meio e fim.",
+        desc: "Estrutura, controle, organização de processos e precisão."
+      }
+    ];
+
+    const PROFESSIONS = [
+      {
+        id: "dev-ia",
+        name: "Desenvolvedor de Software & IA",
+        axis: "I",
+        entryStudy: [
+          "Lógica de programação, estruturas de dados e algoritmos",
+          "Git, bancos de dados (SQL) e APIs web",
+          "Fundamentos de Python, estatística e consumo de modelos de IA"
+        ],
+        specialistStudy: [
+          "Arquitetura de sistemas distribuídos e escalabilidade",
+          "Machine Learning, fine-tuning, RAG e avaliação de modelos",
+          "Segurança, observabilidade e otimização de custo/latência"
+        ],
+        contentPreview: {
+          topic: "Como um dev decide entre regra fixa e IA no produto",
+          concept: "Nem todo problema precisa de IA pesada: quando a regra é previsível (ex.: validar CPF), código simples é mais rápido e barato; quando há ambiguidade (ex.: resumir relatos livres), um modelo de linguagem resolve melhor.",
+          checkQuestion: "Um sistema precisa calcular a média de 3 notas de alunos. O que faz mais sentido na prática?",
+          checkOptions: [
+            "Usar uma função matemática simples e determinística — rápido, exato e sem custo extra",
+            "Treinar uma rede neural profunda para adivinhar a média"
+          ],
+          checkExplain: "Na rotina real, saber escolher a ferramenta certa evita complicar o sistema à toa."
+        },
+        scene1: {
+          context: "Segunda-feira, 10h: usuários reclamam que a busca do aplicativo demora 8 segundos quando muita gente entra ao mesmo tempo.",
+          choices: [
+            {
+              label: "Medir onde está o gargalo (banco de dados ou API) antes de mexer no código",
+              outcome: "Boa leitura da rotina real: você descobre uma consulta sem índice no banco e reduz o tempo de 8s para 0,2s sem reescrever o app inteiro."
+            },
+            {
+              label: "Reescrever a interface visual inteira achando que o problema é o layout",
+              outcome: "Na prática, o visual fica bonito, mas o sistema continua travando porque o gargalo estava nos dados."
             }
-
-
-            if (selectedPanel) {
-
-                selectedPanel.classList.add(
-                    'active'
-                );
-
+          ]
+        },
+        scene2: "Escreva em 3 linhas a lógica de um filtro simples para recomendar um tema de estudo quando o usuário marca que está cansado.",
+      },
+      {
+        id: "psicologo",
+        name: "Psicólogo / Neuropsicólogo",
+        axis: "S",
+        entryStudy: [
+          "Psicologia do desenvolvimento, processos cognitivos e aprendizagem",
+          "Teorias clínicas (TCC, comportamental, humanista) e ética profissional",
+          "Escuta ativa, entrevista inicial e psicopatologia"
+        ],
+        specialistStudy: [
+          "Avaliação neuropsicológica (atenção, memória, funções executivas)",
+          "Intervenções baseadas em evidências para neurodivergência",
+          "Supervisão clínica avançada e formulação de casos complexos"
+        ],
+        contentPreview: {
+          topic: "Diferença entre falta de vontade e sobrecarga executiva",
+          concept: "Na prática clínica, adiar uma tarefa nem sempre é preguiça: muitas vezes é excesso de estímulo, medo de errar ou falta de clareza sobre o primeiro passo.",
+          checkQuestion: "Ao ouvir alguém dizer 'eu começo 5 projetos e não termino nenhum', qual foco ajuda mais no início?",
+          checkOptions: [
+            "Investigar o que acontece no momento em que a pessoa trava e o que muda a energia dela",
+            "Dar um sermão dizendo que basta ter força de vontade"
+          ],
+          checkExplain: "Exato: o trabalho real envolve compreender padrões de comportamento sem julgamento."
+        },
+        scene1: {
+          context: "Sessão com um estudante do ensino médio: ele diz que se cobra tanto para escolher a carreira certa que acaba travando e não estuda nada.",
+          choices: [
+            {
+              label: "Explorar de onde vem essa cobrança e testar pequenos experimentos sem compromisso definitivo",
+              outcome: "Realista: reduz a paralisia por perfeccionismo e ajuda o estudante a observar o que realmente faz sentido para ele."
+            },
+            {
+              label: "Escolher você mesmo a profissão dele para acabar logo com a dúvida",
+              outcome: "Na prática profissional, decidir pelo outro tira a autonomia e aumenta a chance de frustração futura."
             }
-
-
-            updateProgress(tabId);
-
-
-            window.scrollTo({
-
-                top: 0,
-
-                behavior: 'smooth'
-
-            });
-
-        }
-
-
-        /* =========================================================
-           CLIQUE NAS ABAS
-        ========================================================== */
-
-        document
-            .getElementById('tabs-nav')
-            .addEventListener(
-                'click',
-                event => {
-
-                    const button =
-                        event.target.closest(
-                            '.tab-button'
-                        );
-
-
-                    if (!button) return;
-
-
-                    switchTab(
-                        button.dataset.tab
-                    );
-
-                }
-            );
-
-
-        /* =========================================================
-           PROGRESSO
-        ========================================================== */
-
-        const labels = {
-
-            'tab-0':
-                'Início',
-
-            'tab-1':
-                'Formação de Imagens',
-
-            'tab-2':
-                'Espelhos',
-
-            'tab-3':
-                'Cores & Luz',
-
-            'tab-4':
-                'Olho Humano',
-
-            'tab-5':
-                'Fibra Óptica',
-
-            'tab-6':
-                'Vídeos',
-
-            'tab-7':
-                'Quiz'
-
-        };
-
-
-        function updateProgress(tabId) {
-
-            const number =
-                parseInt(
-                    tabId.replace(
-                        'tab-',
-                        ''
-                    )
-                ) + 1;
-
-
-            const percentage =
-                (number / 8) * 100;
-
-
-            document.getElementById(
-                'progress-label'
-            ).textContent =
-                labels[tabId];
-
-
-            document.getElementById(
-                'progress-number'
-            ).textContent =
-                `${number} de 8`;
-
-
-            document.getElementById(
-                'progress-fill'
-            ).style.width =
-                `${percentage}%`;
-
-        }
-
-
-        /* =========================================================
-           MODO CLARO / ESCURO
-        ========================================================== */
-
-        const themeButton =
-            document.getElementById(
-                'theme-btn'
-            );
-
-
-        themeButton.addEventListener(
-            'click',
-            () => {
-
-                const html =
-                    document.documentElement;
-
-
-                const current =
-                    html.getAttribute(
-                        'data-theme'
-                    );
-
-
-                if (current === 'light') {
-
-                    html.setAttribute(
-                        'data-theme',
-                        'dark'
-                    );
-
-
-                    themeButton.innerHTML =
-                        '🌙 <span>Modo escuro</span>';
-
-                }
-
-                else {
-
-                    html.setAttribute(
-                        'data-theme',
-                        'light'
-                    );
-
-
-                    themeButton.innerHTML =
-                        '☀️ <span>Modo claro</span>';
-
-                }
-
+          ]
+        },
+        scene2: "Formule 2 perguntas abertas que você faria para ajudar alguém a perceber se está fazendo algo por interesse genuíno ou por pressão externa."
+      },
+      {
+        id: "product-manager",
+        name: "Product Manager (Gestor de Produto)",
+        axis: "E",
+        entryStudy: [
+          "Descoberta de problemas reais (interviews com usuários) e proposta de valor",
+          "Priorização enxuta (MVP), métricas de uso e experiência do usuário",
+          "Comunicação entre design, tecnologia e negócios"
+        ],
+        specialistStudy: [
+          "Estratégia de produto em escala, retenção e monetização",
+          "Experimentação contínua (testes A/B) e análise de coortes",
+          "Liderança de portfólio e visão de longo prazo"
+        ],
+        contentPreview: {
+          topic: "Cortar excesso para validar a ideia principal",
+          concept: "Um erro comum é construir 20 funções antes de saber se as pessoas usam a função principal. No dia a dia, PMs cortam escopo para testar rápido.",
+          checkQuestion: "Você tem 2 semanas para lançar a primeira versão de um portal de estudos. O que prioriza?",
+          checkOptions: [
+            "Apenas o fluxo principal funcionando bem para observar como testadores reais usam",
+            "Loja de avatares, ranking global e 15 configurações antes de qualquer teste"
+          ],
+          checkExplain: "Isso mesmo: validar o núcleo primeiro evita gastar energia no que ninguém pediu."
+        },
+        scene1: {
+          context: "Os primeiros 30 testadores entraram no seu site, mas metade saiu na primeira tela sem completar o teste.",
+          choices: [
+            {
+              label: "Conversar com 5 desses testadores e observar onde eles travaram ou ficaram confusos",
+              outcome: "Rotina real de produto: você descobre que o texto inicial estava longo demais e simplifica a entrada."
+            },
+            {
+              label: "Adicionar mais botões e avisos piscando na mesma tela",
+              outcome: "Na prática, aumentar o ruído visual piora a saída na primeira tela."
             }
-        );
-
-
-        /* =========================================================
-           SIMULADOR DE ESPELHOS
-        ========================================================== */
-
-        const mirrorControls =
-            document.getElementById(
-                'mirror-controls'
-            );
-
-
-        const mirrorObject =
-            document.getElementById(
-                'mirror-object'
-            );
-
-
-        const mirrorInfo =
-            document.getElementById(
-                'mirror-info'
-            );
-
-
-        mirrorControls.addEventListener(
-            'click',
-            event => {
-
-                const button =
-                    event.target.closest(
-                        '.control-button'
-                    );
-
-
-                if (!button) return;
-
-
-                mirrorControls
-                    .querySelectorAll(
-                        '.control-button'
-                    )
-                    .forEach(
-                        btn =>
-                            btn.classList.remove(
-                                'active'
-                            )
-                    );
-
-
-                button.classList.add(
-                    'active'
-                );
-
-
-                const type =
-                    button.dataset.type;
-
-
-                if (type === 'plane') {
-
-                    mirrorObject.style.transform =
-                        'scale(1)';
-
-
-                    mirrorInfo.innerHTML =
-                        `<strong>Espelho Plano:</strong>
-                        imagem virtual, direta e do mesmo tamanho.`;
-
-                }
-
-
-                else if (
-                    type === 'concave-far'
-                ) {
-
-                    mirrorObject.style.transform =
-                        'scale(.75) scaleY(-1)';
-
-
-                    mirrorInfo.innerHTML =
-                        `<strong>Espelho Côncavo:</strong>
-                        com o objeto afastado, pode formar
-                        uma imagem real e invertida.`;
-
-                }
-
-
-                else if (
-                    type === 'concave-close'
-                ) {
-
-                    mirrorObject.style.transform =
-                        'scale(1.45)';
-
-
-                    mirrorInfo.innerHTML =
-                        `<strong>Espelho Côncavo:</strong>
-                        com o objeto próximo, pode formar
-                        uma imagem virtual, direta e ampliada.`;
-
-                }
-
-
-                else if (type === 'convex') {
-
-                    mirrorObject.style.transform =
-                        'scale(.6)';
-
-
-                    mirrorInfo.innerHTML =
-                        `<strong>Espelho Convexo:</strong>
-                        imagem virtual, direta e reduzida,
-                        com maior campo visual.`;
-
-                }
-
+          ]
+        },
+        scene2: "Escreva em 2 frases qual problema principal o seu produto resolve e como você saberia que um testador gostou."
+      },
+      {
+        id: "ux-game-designer",
+        name: "UX / Game Designer de Experiências",
+        axis: "A",
+        entryStudy: [
+          "Arquitetura de informação, fluxos de tela e prototipagem (Figma)",
+          "Psicologia da atenção, feedback visual e mecânicas de engajamento saudável",
+          "Testes de usabilidade com pessoas reais"
+        ],
+        specialistStudy: [
+          "Design Systems completos e acessibilidade avançada",
+          "Balanceamento de sistemas interativos e progressão sem exaustão",
+          "Direção de experiência e pesquisa qualitativa profunda"
+        ],
+        contentPreview: {
+          topic: "Engajamento saudável vs. manipulação",
+          concept: "Bom design guia o olhar e dá clareza do próximo passo sem precisar de alarmes ansiosos ou punições.",
+          checkQuestion: "Como mostrar progresso para alguém que desanima fácil com listas gigantes?",
+          checkOptions: [
+            "Mostrar uma etapa curta por vez e celebrar cada avanço concluído",
+            "Mostrar 45 tarefas pendentes em vermelho logo na abertura"
+          ],
+          checkExplain: "Perfeito: reduzir a carga visual mantém o foco e a curiosidade."
+        },
+        scene1: {
+          context: "Durante um teste de tela, usuários dizem que o visual está bonito, mas não sabem onde clicar primeiro.",
+          choices: [
+            {
+              label: "Criar hierarquia visual clara destacando apenas 1 ação principal na tela",
+              outcome: "Na prática, o tempo para começar cai pela metade porque o caminho fica óbvio."
+            },
+            {
+              label: "Escrever um manual de 3 parágrafos no topo explicando cada botão",
+              outcome: "Na vida real, quase ninguém lê manuais longos em interfaces digitais."
             }
-        );
-
-
-        /* =========================================================
-           SIMULADOR DE CORES
-        ========================================================== */
-
-        const colorControls =
-            document.getElementById(
-                'color-controls'
-            );
-
-
-        const colorObject =
-            document.getElementById(
-                'color-object'
-            );
-
-
-        const colorInfo =
-            document.getElementById(
-                'color-info'
-            );
-
-
-        colorControls.addEventListener(
-            'click',
-            event => {
-
-                const button =
-                    event.target.closest(
-                        '.control-button'
-                    );
-
-
-                if (!button) return;
-
-
-                colorControls
-                    .querySelectorAll(
-                        '.control-button'
-                    )
-                    .forEach(
-                        btn =>
-                            btn.classList.remove(
-                                'active'
-                            )
-                    );
-
-
-                button.classList.add(
-                    'active'
-                );
-
-
-                const color =
-                    button.dataset.color;
-
-
-                if (color === 'white') {
-
-                    colorObject.style.background =
-                        '#ef4444';
-
-                    colorObject.style.boxShadow =
-                        '0 0 40px rgba(239,68,68,.4)';
-
-
-                    colorInfo.innerHTML =
-                        `<strong>Luz branca:</strong>
-                        a maçã reflete principalmente
-                        a luz vermelha.`;
-
-                }
-
-
-                else if (color === 'red') {
-
-                    colorObject.style.background =
-                        '#ef4444';
-
-                    colorObject.style.boxShadow =
-                        '0 0 55px rgba(239,68,68,.75)';
-
-
-                    colorInfo.innerHTML =
-                        `<strong>Luz vermelha:</strong>
-                        a maçã consegue refletir
-                        a luz vermelha.`;
-
-                }
-
-
-                else {
-
-                    colorObject.style.background =
-                        '#111827';
-
-                    colorObject.style.boxShadow =
-                        'none';
-
-
-                    colorInfo.innerHTML =
-                        `<strong>Luz azul:</strong>
-                        um objeto vermelho tende a
-                        parecer muito escuro sob iluminação azul.`;
-
-                }
-
+          ]
+        },
+        scene2: "Descreva em 3 linhas como seria a tela ideal de abertura para deixar alguém curioso nos primeiros 10 segundos."
+      },
+      {
+        id: "eng-robotica",
+        name: "Engenheiro Mecatrônico / Automação",
+        axis: "R",
+        entryStudy: [
+          "Física aplicada, cálculo, circuitos elétricos e eletrônica",
+          "Microcontroladores (ESP32/Arduino), sensores e atuadores",
+          "Modelagem 3D (CAD) e programação embarcada"
+        ],
+        specialistStudy: [
+          "Robótica autônoma, controle avançado e visão computacional embarcada",
+          "Automação industrial, IoT e integração hardware-software",
+          "Confiabilidade, segurança operacional e prototipagem industrial"
+        ],
+        contentPreview: {
+          topic: "Por que o protótipo físico falha diferente do código",
+          concept: "No mundo físico existem ruído de sensor, folga mecânica e aquecimento. Testar cedo em bancada evita surpresas.",
+          checkQuestion: "Um sensor de distância oscila valores aleatórios durante o teste. Qual passo é mais realista?",
+          checkOptions: [
+            "Checar alimentação/aterramento e aplicar filtro de média nas leituras",
+            "Ignorar a oscilação e esperar que desapareça sozinha na montagem final"
+          ],
+          checkExplain: "Exato: diagnosticar hardware exige testar sinal real e estabilizar a leitura."
+        },
+        scene1: {
+          context: "Um braço mecânico de protótipo funciona bem sem peso, mas trava quando precisa levantar uma peça de 400g.",
+          choices: [
+            {
+              label: "Recalcular o torque necessário no eixo e testar redução mecânica ou motor adequado",
+              outcome: "Rotina real de engenharia: você ajusta a relação de torque e o movimento fica estável."
+            },
+            {
+              label: "Aumentar a voltagem acima do limite do motor para forçar o giro",
+              outcome: "Na prática, isso superaquece e queima o motor em poucos minutos."
             }
-        );
+          ]
+        },
+        scene2: "Liste 3 componentes (sensores ou atuadores) que você usaria para automatizar uma estufa simples de plantas."
+      },
+      {
+        id: "analista-fin-ops",
+        name: "Analista Financeiro & Operações",
+        axis: "C",
+        entryStudy: [
+          "Fluxo de caixa, DRE, custos fixos/variáveis e margem",
+          "Excel/Planilhas avançadas, indicadores (KPIs) e mapeamento de processos",
+          "Noções fiscais e organização documental"
+        ],
+        specialistStudy: [
+          "Planejamento financeiro estratégico (FP&A) e valuation",
+          "Otimização de processos (Lean) e automação de relatórios",
+          "Gestão de risco, auditoria e governança"
+        ],
+        contentPreview: {
+          topic: "Faturar bem não significa ter lucro",
+          concept: "No dia a dia financeiro, um projeto pode vender muito e ainda assim quebrar se o custo para entregar cada venda for maior que a margem.",
+          checkQuestion: "Uma loja vende R$ 10.000 no mês, mas gasta R$ 10.800 entre produtos, taxas e frete. O que está acontecendo?",
+          checkOptions: [
+            "Operação no prejuízo: precisa revisar custos, precificação ou frete antes de escalar",
+            "Está tudo ótimo porque o faturamento passou de R$ 10.000"
+          ],
+          checkExplain: "Exato: olhar margem e caixa evita crescer perdendo dinheiro."
+        },
+        scene1: {
+          context: "Você precisa organizar os gastos de um pequeno negócio que mistura contas pessoais com as da empresa.",
+          choices: [
+            {
+              label: "Separar contas imediatamente e criar 4 categorias simples de entrada e saída",
+              outcome: "Na prática, em uma semana já dá para ver exatamente quanto sobra ou falta."
+            },
+            {
+              label: "Criar uma planilha com 40 abas complexas que ninguém da equipe preenche",
+              outcome: "Na rotina real, excesso de burocracia faz o controle ser abandonado."
+            }
+          ]
+        },
+        scene2: "Organize em 3 linhas um controle simples para acompanhar quanto entra, quanto sai e quanto sobra em um projeto."
+      }
+    ];
 
+    let scores = { I: 5, E: 5, R: 5, S: 5, A: 5, C: 5 };
+    let quizAnswers = { I: 3, E: 3, R: 3, S: 3, A: 3, C: 3 };
+    let selectedAxis = "I";
+    let currentProf = PROFESSIONS[0];
+    let activeTab = "day";
 
-        /* =========================================================
-           QUIZ
-        ========================================================== */
+    // Estado da simulação
+    let scene1Choice = null;
+    let scene1Done = false;
+    let scene2Done = false;
+    let verdict = null;
+    let contentCheckChoice = null;
 
-        document
-            .querySelectorAll(
-                '.question'
-            )
-            .forEach(question => {
+    function buildCustomProfession(title, axisCode) {
+      const axisObj = AXES.find((a) => a.code === axisCode) || AXES[0];
+      return {
+        id: "custom-" + Date.now(),
+        name: title,
+        axis: axisCode,
+        entryStudy: [
+          `Fundamentos teóricos e vocabulário essencial de ${title}`,
+          `Ferramentas básicas e práticas iniciais ligadas ao eixo ${axisObj.name} (${axisCode})`,
+          `Estudo de casos reais e primeiros projetos guiados na área`
+        ],
+        specialistStudy: [
+          `Resolução de problemas complexos e tomada de decisão avançada em ${title}`,
+          `Domínio técnico profundo, metodologia própria e atualização contínua`,
+          `Atuação estratégica ou liderança de projetos na especialidade`
+        ],
+        contentPreview: {
+          topic: `Como pensar na prática dentro de ${title}`,
+          concept: `No dia a dia de ${title}, você combina ${axisObj.desc.toLowerCase()} com decisões práticas antes de buscar perfeição teórica.`,
+          checkQuestion: `Ao começar a estudar ${title} sem se frustrar lá na frente, o que funciona melhor?`,
+          checkOptions: [
+            "Testar problemas reais em pequena escala enquanto aprende a base",
+            "Estudar anos de teoria isolada sem nunca ver como a rotina funciona"
+          ],
+          checkExplain: "Exato: aproximar o estudo da prática revela cedo se você gosta da rotina da área."
+        },
+        scene1: {
+          context: `Situação típica em ${title}: surge um problema inesperado com prazo curto e informações incompletas.`,
+          choices: [
+            {
+              label: "Investigar os pontos críticos primeiro, testar uma solução enxuta e validar o resultado",
+              outcome: `Na rotina real de ${title}, agir com critério e validação curta evita retrabalho grande.`
+            },
+            {
+              label: "Tentar resolver tudo no impulso sem checar o impacto da decisão",
+              outcome: "Na prática, pular o diagnóstico costuma gerar erros difíceis de corrigir depois."
+            }
+          ]
+        },
+        scene2: `Descreva em 3 linhas como você resolveria um desafio inicial típico de ${title} e anote se esse tipo de raciocínio te atraiu.`
+      };
+    }
 
-                const correct =
-                    parseInt(
-                        question.dataset.correct
-                    );
+    function getDominantAxis() {
+      let best = AXES[0];
+      AXES.forEach((ax) => {
+        if (scores[ax.code] > scores[best.code]) best = ax;
+      });
+      return best;
+    }
 
+    function resetSimState() {
+      scene1Choice = null;
+      scene1Done = false;
+      scene2Done = false;
+      verdict = null;
+      contentCheckChoice = null;
+    }
 
-                const options =
-                    question.querySelectorAll(
-                        '.quiz-option'
-                    );
+    function polarToCartesian(angleDeg, radius) {
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      return { x: Math.cos(rad) * radius, y: Math.sin(rad) * radius };
+    }
 
+    function renderHexagon() {
+      const svg = document.getElementById("nenHex");
+      const maxR = 102;
+      let html = "";
 
-                const feedback =
-                    question.querySelector(
-                        '.feedback'
-                    );
+      [0.2, 0.4, 0.6, 0.8, 1].forEach((factor) => {
+        const pts = AXES.map((_, idx) => {
+          const p = polarToCartesian(idx * 60, maxR * factor);
+          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+        }).join(" ");
+        html += `<polygon points="${pts}" fill="none" stroke="#27344a" stroke-width="1" />`;
+      });
 
+      AXES.forEach((ax, idx) => {
+        const angle = idx * 60;
+        const outer = polarToCartesian(angle, maxR);
+        const labelPos = polarToCartesian(angle, maxR + 24);
+        const val = scores[ax.code];
 
-                options.forEach(option => {
+        html += `<line x1="0" y1="0" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="#27344a" stroke-width="1" />`;
+        html += `
+          <g class="axis-hit" data-axis="${ax.code}">
+            <circle cx="${labelPos.x.toFixed(1)}" cy="${labelPos.y.toFixed(1)}" r="18" fill="${selectedAxis === ax.code ? "rgba(56,189,248,0.22)" : "#131a26"}" stroke="${selectedAxis === ax.code ? "#38bdf8" : "#334155"}" stroke-width="1.5" />
+            <text x="${labelPos.x.toFixed(1)}" y="${(labelPos.y - 1).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#eef3fb" font-size="12" font-weight="700">${ax.code}</text>
+            <text x="${labelPos.x.toFixed(1)}" y="${(labelPos.y + 11).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#9fb0c9" font-size="9">${val}/10</text>
+          </g>
+        `;
+      });
 
-                    option.addEventListener(
-                        'click',
-                        () => {
+      const userPts = AXES.map((ax, idx) => {
+        const r = maxR * (scores[ax.code] / 10);
+        const p = polarToCartesian(idx * 60, r);
+        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+      }).join(" ");
 
-                            const selected =
-                                parseInt(
-                                    option.dataset.index
-                                );
+      html += `<polygon points="${userPts}" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="2.5" />`;
 
+      AXES.forEach((ax, idx) => {
+        const r = maxR * (scores[ax.code] / 10);
+        const p = polarToCartesian(idx * 60, r);
+        html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#a855f7" stroke="#eef3fb" stroke-width="1.2" />`;
+      });
 
-                            options.forEach(
-                                btn => {
+      svg.innerHTML = html;
 
-                                    btn.disabled =
-                                        true;
-
-                                }
-                            );
-
-
-                            feedback.style.display =
-                                'block';
-
-
-                            if (
-                                selected ===
-                                correct
-                            ) {
-
-                                option.style.background =
-                                    'var(--success)';
-
-                                option.style.color =
-                                    'white';
-
-                                option.style.borderColor =
-                                    'var(--success)';
-
-                                feedback.textContent =
-                                    '✓ Correto! Muito bem.';
-
-                                feedback.style.color =
-                                    'var(--success)';
-
-                            }
-
-                            else {
-
-                                option.style.background =
-                                    'var(--danger)';
-
-                                option.style.color =
-                                    'white';
-
-                                option.style.borderColor =
-                                    'var(--danger)';
-
-
-                                options[
-                                    correct
-                                ].style.background =
-                                    'var(--success)';
-
-                                options[
-                                    correct
-                                ].style.color =
-                                    'white';
-
-                                options[
-                                    correct
-                                ].style.borderColor =
-                                    'var(--success)';
-
-
-                                feedback.textContent =
-                                    '✕ Incorreto. A alternativa verde é a correta.';
-
-                                feedback.style.color =
-                                    'var(--danger)';
-
-                            }
-
-                        }
-                    );
-
-                });
-
-            });
-
-
-        /* =========================================================
-           CONTROLE DOS VÍDEOS
-        ========================================================== */
-
-        const localVideos =
-            document.querySelectorAll(
-                '.video-container video'
-            );
-
-
-        localVideos.forEach(video => {
-
-            video.addEventListener(
-                'play',
-                () => {
-
-                    localVideos.forEach(
-                        otherVideo => {
-
-                            if (
-                                otherVideo !==
-                                video
-                            ) {
-
-                                otherVideo.pause();
-
-                            }
-
-                        }
-                    );
-
-                }
-            );
-
+      svg.querySelectorAll(".axis-hit").forEach((el) => {
+        el.addEventListener("click", () => {
+          selectedAxis = el.getAttribute("data-axis");
+          renderHexagon();
+          renderAxisDetail();
         });
+      });
+    }
 
+    function renderAxisDetail() {
+      const ax = AXES.find((a) => a.code === selectedAxis) || AXES[0];
+      const dom = getDominantAxis();
+      document.getElementById("axisDetail").innerHTML = `
+        <strong>${ax.code} — ${ax.name} (${scores[ax.code]}/10)</strong>
+        <p style="margin-top:4px;">${ax.desc}</p>
+        <p class="sub" style="margin-top:6px;">Como o estudo se adapta ao seu eixo mais alto (${dom.code}): ${dom.studyStyle}</p>
+      `;
+    }
 
-        /* =========================================================
-           INICIALIZAÇÃO
-        ========================================================== */
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = `
+        <strong style="font-size:0.88rem;">Afinidade atual (1 = pouco, 5 = muito)</strong>
+        ${AXES.map((ax) => `
+          <div style="display:grid; gap:5px;">
+            <span style="font-size:0.83rem;"><strong>${ax.name} (${ax.code}):</strong> ${ax.desc}</span>
+            <div class="scale-row">
+              ${[1, 2, 3, 4, 5].map((n) => `
+                <button type="button" class="scale-btn ${quizAnswers[ax.code] === n ? "active" : ""}" data-qaxis="${ax.code}" data-qval="${n}">${n}</button>
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
+        <button type="button" class="btn btn-primary" id="applyQuizBtn">Atualizar Mapa e Estudo</button>
+      `;
 
-        updateProgress(
-            'tab-0'
-        );
+      container.querySelectorAll(".scale-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          quizAnswers[btn.getAttribute("data-qaxis")] = Number(btn.getAttribute("data-qval"));
+          renderQuiz();
+        });
+      });
 
-    </script>
+      document.getElementById("applyQuizBtn").addEventListener("click", () => {
+        AXES.forEach((ax) => { scores[ax.code] = quizAnswers[ax.code] * 2; });
+        selectedAxis = getDominantAxis().code;
+        renderHexagon();
+        renderAxisDetail();
+        renderContentSection();
+        container.hidden = true;
+      });
+    }
 
+    function renderProfessionChips() {
+      const wrap = document.getElementById("professionChips");
+      wrap.innerHTML = PROFESSIONS.map((p) => `
+        <button type="button" class="chip ${currentProf.id === p.id ? "selected" : ""}" data-prof="${p.id}">
+          [${p.axis}] ${p.name}
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = PROFESSIONS.find((p) => p.id === btn.getAttribute("data-prof"));
+          if (found) {
+            currentProf = found;
+            resetSimState();
+            renderProfessionChips();
+            renderDaySection();
+            renderContentSection();
+          }
+        });
+      });
+    }
+
+    function renderDaySection() {
+      const wrap = document.getElementById("daySimSection");
+      const s1 = currentProf.scene1;
+      const scene2Locked = !scene1Done;
+      const scene3Locked = !scene2Done;
+
+      wrap.innerHTML = `
+        <div class="adaptive-banner">
+          <span class="badge" style="width:fit-content;">Simulador de Rotina Real · Eixo ${currentProf.axis}</span>
+          <strong>${currentProf.name}</strong>
+          <p class="sub">Vivencie 3 cenas curtas da rotina dessa profissão para sentir se ela combina com você antes de investir anos de estudo.</p>
+        </div>
+
+        <!-- CENA 1 -->
+        <div class="scene-card ${scene1Done ? "done" : ""}">
+          <div class="scene-top">
+            <strong>Cena 1 · Um problema real da profissão chegou</strong>
+            <span>${scene1Done ? "Vivenciada" : "Aberta"}</span>
+          </div>
+          <p style="font-size:0.9rem;">${s1.context}</p>
+          <div class="options-grid">
+            ${s1.choices.map((c, idx) => `
+              <button type="button" class="opt-btn ${scene1Choice === idx ? "picked" : ""}" data-s1="${idx}">${c.label}</button>
+            `).join("")}
+          </div>
+          ${scene1Choice !== null ? `
+            <div class="feedback-note ${scene1Choice === 0 ? "good" : "warn"}">
+              <strong>O que acontece na prática:</strong> ${s1.choices[scene1Choice].outcome}
+            </div>
+          ` : ""}
+          <button type="button" class="btn btn-primary" id="btnScene1Done" ${scene1Choice === null ? "disabled" : ""}>
+            ${scene1Done ? "Cena 1 concluída · Mão na massa liberada" : "Avançar para a prática da profissão"}
+          </button>
+        </div>
+
+        <!-- CENA 2 -->
+        <div class="scene-card ${scene2Locked ? "locked" : ""} ${scene2Done ? "done" : ""}">
+          <div class="scene-top">
+            <strong>Cena 2 · Mão na massa (5–10 min)</strong>
+            <span>${scene2Locked ? "Bloqueada" : scene2Done ? "Feita" : "Liberada"}</span>
+          </div>
+          <p style="font-size:0.9rem;">${currentProf.scene2}</p>
+          <textarea rows="3" placeholder="Escreva aqui sua resposta prática como se estivesse atuando na área..." ${scene2Locked ? "disabled" : ""}></textarea>
+          <button type="button" class="btn btn-primary" id="btnScene2Done" ${scene2Locked ? "disabled" : ""}>
+            ${scene2Done ? "Prática concluída · Veredito liberado" : "Concluir prática e avaliar minha energia"}
+          </button>
+        </div>
+
+        <!-- CENA 3 -->
+        <div class="scene-card ${scene3Locked ? "locked" : ""} ${verdict ? "done" : ""}">
+          <div class="scene-top">
+            <strong>Cena 3 · Filtro anti-frustração (Interesse real vs. Pressão)</strong>
+            <span>${scene3Locked ? "Bloqueada" : verdict ? "Registrado" : "Liberada"}</span>
+          </div>
+          <p style="font-size:0.9rem;">Depois de sentir o tipo de problema e a prática dessa profissão, qual foi a sua sensação?</p>
+          <div class="verdict-row">
+            <button type="button" class="btn ${verdict === "yes" ? "btn-primary" : ""}" data-verdict="yes" ${scene3Locked ? "disabled" : ""}>Curti esse desafio</button>
+            <button type="button" class="btn ${verdict === "half" ? "btn-primary" : ""}" data-verdict="half" ${scene3Locked ? "disabled" : ""}>Curti só uma parte</button>
+            <button type="button" class="btn ${verdict === "no" ? "btn-primary" : ""}" data-verdict="no" ${scene3Locked ? "disabled" : ""}>Não é pra mim</button>
+          </div>
+          <div id="verdictFeedback"></div>
+        </div>
+      `;
+
+      wrap.querySelectorAll("[data-s1]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          scene1Choice = Number(btn.getAttribute("data-s1"));
+          renderDaySection();
+        });
+      });
+
+      const b1 = document.getElementById("btnScene1Done");
+      if (b1) b1.addEventListener("click", () => { scene1Done = true; renderDaySection(); });
+
+      const b2 = document.getElementById("btnScene2Done");
+      if (b2) b2.addEventListener("click", () => { scene2Done = true; renderDaySection(); });
+
+      wrap.querySelectorAll("[data-verdict]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          verdict = btn.getAttribute("data-verdict");
+          const fb = document.getElementById("verdictFeedback");
+          if (verdict === "yes") {
+            fb.innerHTML = `<div class="feedback-note good"><strong>Ótimo sinal:</strong> você sentiu curiosidade genuína na prática. Clique na aba <em>Conteúdo da Profissão</em> acima para ver o roteiro de estudo adaptado ao seu perfil.</div>`;
+          } else if (verdict === "half") {
+            fb.innerHTML = `<div class="feedback-note warn"><strong>Sinal valioso:</strong> gostar de apenas uma parte indica que você pode combinar essa área com outra paixão no futuro, sem se prender ao modelo tradicional.</div>`;
+          } else {
+            fb.innerHTML = `<div class="feedback-note danger"><strong>Frustração evitada com sucesso:</strong> descobrir em 10 minutos que a rotina não combina com você economiza meses de estudo forçado. Escolha outra profissão acima e teste!</div>`;
+          }
+        });
+      });
+    }
+
+    function renderContentSection() {
+      const wrap = document.getElementById("contentSimSection");
+      const dom = getDominantAxis();
+      const cp = currentProf.contentPreview;
+
+      wrap.innerHTML = `
+        <div class="adaptive-banner">
+          <span class="badge" style="width:fit-content;">Organizado pelo seu eixo dominante: ${dom.name} (${dom.code})</span>
+          <strong>Trilha de Estudo: ${currentProf.name}</strong>
+          <p class="sub"><strong>Como estudar do seu jeito:</strong> ${dom.studyStyle}</p>
+        </div>
+
+        <div class="study-grid">
+          <div class="study-card">
+            <h3>1. Base para Entrar na Área</h3>
+            <ul>
+              ${currentProf.entryStudy.map((item) => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="study-card">
+            <h3>2. Caminho de Especialista</h3>
+            <ul>
+              ${currentProf.specialistStudy.map((item) => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <div class="scene-top">
+            <strong>Simulação de Conteúdo Real (Sem cronômetro ou nota)</strong>
+            <span>Amostra interativa</span>
+          </div>
+          <strong style="font-size:0.93rem;">${cp.topic}</strong>
+          <p style="font-size:0.89rem; color: var(--muted);">${cp.concept}</p>
+          <p style="font-size:0.9rem; margin-top:4px;">${cp.checkQuestion}</p>
+          <div class="options-grid">
+            ${cp.checkOptions.map((opt, idx) => `
+              <button type="button" class="opt-btn ${contentCheckChoice === idx ? "picked" : ""}" data-ccheck="${idx}">${opt}</button>
+            `).join("")}
+          </div>
+          ${contentCheckChoice !== null ? `
+            <div class="feedback-note ${contentCheckChoice === 0 ? "good" : "warn"}">${cp.checkExplain}</div>
+          ` : ""}
+        </div>
+      `;
+
+      wrap.querySelectorAll("[data-ccheck]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          contentCheckChoice = Number(btn.getAttribute("data-ccheck"));
+          renderContentSection();
+        });
+      });
+    }
+
+    document.getElementById("toggleQuizBtn").addEventListener("click", () => {
+      const q = document.getElementById("quizContainer");
+      q.hidden = !q.hidden;
+      if (!q.hidden) renderQuiz();
+    });
+
+    document.getElementById("loadCustomProfBtn").addEventListener("click", () => {
+      const title = document.getElementById("customProfInput").value.trim();
+      const axis = document.getElementById("customAxisSelect").value;
+      if (!title) return;
+      currentProf = buildCustomProfession(title, axis);
+      resetSimState();
+      renderProfessionChips();
+      renderDaySection();
+      renderContentSection();
+    });
+
+    document.getElementById("tabDayBtn").addEventListener("click", () => {
+      activeTab = "day";
+      document.getElementById("tabDayBtn").classList.add("active");
+      document.getElementById("tabContentBtn").classList.remove("active");
+      document.getElementById("daySimSection").style.display = "grid";
+      document.getElementById("contentSimSection").style.display = "none";
+    });
+
+    document.getElementById("tabContentBtn").addEventListener("click", () => {
+      activeTab = "content";
+      document.getElementById("tabContentBtn").classList.add("active");
+      document.getElementById("tabDayBtn").classList.remove("active");
+      document.getElementById("contentSimSection").style.display = "grid";
+      document.getElementById("daySimSection").style.display = "none";
+    });
+
+    renderHexagon();
+    renderAxisDetail();
+    renderProfessionChips();
+    renderDaySection();
+    renderContentSection();
+  </script>
 </body>
-
 </html>
