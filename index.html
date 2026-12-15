@@ -1,954 +1,236 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beta — Perfil Nen, Profissões & Trilha de Estudo</title>
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --panel: #131a26;
-      --panel-2: #192232;
-      --border: #27344a;
-      --text: #eef3fb;
-      --muted: #a6b7d1;
-      --accent: #38bdf8;
-      --accent-2: #a855f7;
-      --good: #22c55e;
-      --warn: #f59e0b;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #131c2e 0%, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 18px 14px 52px;
-      line-height: 1.55;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      display: grid;
-      gap: 16px;
-    }
-
-    header {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    header h1 { font-size: 1.2rem; }
-    header p { color: var(--muted); font-size: 0.9rem; }
-
-    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .badge {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.78rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 720px) {
-      .nav-tabs { grid-template-columns: 1fr 1fr; }
-    }
-
-    .nav-tab {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .nav-tab.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .nav-tab.future {
-      opacity: 0.72;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .card-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .sub { color: var(--muted); font-size: 0.9rem; }
-
-    .btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn:hover { border-color: var(--accent); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border: none;
-      color: #06101c;
-      font-weight: 700;
-    }
-
-    /* Hexágono */
-    .hex-layout {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 18px;
-      align-items: center;
-    }
-
-    @media (max-width: 780px) {
-      .hex-layout { grid-template-columns: 1fr; justify-items: center; }
-    }
-
-    svg.nen-hex {
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      overflow: visible;
-    }
-
-    .axis-hit { cursor: pointer; }
-
-    .info-box {
-      width: 100%;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
-      gap: 8px;
-      font-size: 0.9rem;
-    }
-
-    .info-box strong { color: var(--accent); }
-
-    /* Quiz 12 itens */
-    .quiz-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .q-item {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .q-text {
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .scale-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    @media (max-width: 560px) {
-      .scale-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .scale-btn {
-      padding: 8px 6px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: grid;
-      gap: 2px;
-      text-align: center;
-    }
-
-    .scale-btn span.num {
-      font-size: 0.95rem;
-      font-weight: 800;
-    }
-
-    .scale-btn.active {
-      background: var(--accent);
-      color: #06101c;
-      border-color: var(--accent);
-    }
-
-    /* Recomendações e Profissões */
-    .rec-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-
-    .rec-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .rec-card.active-prof {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .chip {
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .chip.selected {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: var(--accent);
-      color: #e0f2fe;
-      font-weight: 700;
-    }
-
-    .custom-stack {
-      display: grid;
-      gap: 8px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .custom-controls {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    @media (max-width: 560px) {
-      .custom-controls { grid-template-columns: 1fr; }
-    }
-
-    input[type="text"], select {
-      width: 100%;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    /* Conteúdo aprofundado */
-    .study-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 740px) {
-      .study-columns { grid-template-columns: 1fr; }
-    }
-
-    .study-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .study-box h3 {
-      font-size: 0.98rem;
-      color: #e0f2fe;
-    }
-
-    .study-box ul {
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.89rem;
-      display: grid;
-      gap: 6px;
-    }
-
-    .banner {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.11), rgba(168, 85, 247, 0.11));
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .notice-box {
-      background: var(--panel-2);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      display: grid;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alquimista de Habilidades • Painel 11–18</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: { sans: ['Inter', 'sans-serif'] },
+colors: {
+voidBg: '#0B0D17',
+cardGlass: 'rgba(18, 21, 38, 0.78)',
+neonPink: '#E024A2',
+neonCyan: '#00F0FF',
+neonGreen: '#39FF14'
+},
+boxShadow: {
+cyanGlow: '0 0 18px rgba(0, 240, 255, 0.28)',
+pinkGlow: '0 0 18px rgba(224, 36, 162, 0.30)',
+greenGlow: '0 0 16px rgba(57, 255, 20, 0.28)'
+}
+}
+}
+}
+</script>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Mapa Nen, Profissões & Conteúdo de Estudo</h1>
-        <p>Cada etapa em sua aba — sem poluir a tela, com quiz de 12 perguntas e recomendação baseada no seu gráfico.</p>
-      </div>
-      <div class="badge-row">
-        <span class="badge">70% Adolescentes · 30% Adultos</span>
-        <span class="badge">Perfil Neutro</span>
-      </div>
-    </header>
+<body class="bg-voidBg text-slate-100 min-h-screen antialiased selection:bg-neonPink/30 selection:text-white">
+<div class="max-w-6xl mx-auto px-4 py-6 space-y-8">
 
-    <nav class="nav-tabs" aria-label="Etapas do portal">
-      <button type="button" class="nav-tab active" data-tab="profile">1. Perfil & Hexágono</button>
-      <button type="button" class="nav-tab" data-tab="careers">2. Profissões</button>
-      <button type="button" class="nav-tab" data-tab="study">3. Estudo & Especialista</button>
-      <button type="button" class="nav-tab future" data-tab="sim">4. Simulado (Em Breve)</button>
-    </nav>
+<!-- TOPO RPG + PERFIL ADAPTATIVO -->
+<header class="rounded-2xl border border-neonCyan/25 bg-cardGlass backdrop-blur-md p-5 shadow-cyanGlow">
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-neonPink/15 text-neonPink border border-neonPink/40">
+11–18 anos • Perfil: Combinado • Suporte Nível 2
+</span>
+<h1 class="text-2xl md:text-3xl font-extrabold mt-2 tracking-tight">
+Nível 14 — <span class="text-neonCyan">Alquimista de Ideias</span>
+</h1>
+<p class="text-sm text-slate-300 mt-1">
+Conclua a fase ativa para destravar o próximo nó. Sem punição por pausa — sua streak protege seu ritmo.
+</p>
+</div>
 
-    <!-- ABA 1: PERFIL & HEXÁGONO -->
-    <section class="card" id="tab-profile">
-      <div class="card-title">
-        <span>Seu Hexágono de Afinidade (12 Perguntas · RIASEC)</span>
-        <button type="button" class="btn btn-primary" id="toggleQuizBtn">Abrir / Fechar Quiz (12)</button>
-      </div>
-      <p class="sub">
-        Responda às 12 perguntas para moldar seu hexágono. Depois de aplicar, o questionário recolhe para a tela ficar limpa.
-      </p>
+<div class="flex items-center gap-3">
+<div class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-neonGreen/40 shadow-greenGlow text-center">
+<div class="text-xs text-slate-400">Streak Protegida</div>
+<div class="text-lg font-extrabold text-neonGreen">9 dias</div>
+</div>
+<button
+id="btn-parking"
+class="px-4 py-2.5 rounded-xl bg-neonPink/20 hover:bg-neonPink/30 border border-neonPink text-white font-semibold text-sm shadow-pinkGlow transition">
++ Ideia Rápida
+</button>
+</div>
+</div>
 
-      <div id="quizContainer" class="quiz-box" hidden></div>
+<!-- Barra de XP -->
+<div class="mt-5">
+<div class="flex justify-between text-xs font-semibold mb-1.5">
+<span class="text-neonCyan">XP: 2.840 / 3.200</span>
+<span class="text-neonGreen">360 XP para o Nível 15</span>
+</div>
+<div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden border border-white/10">
+<div class="h-full w-[88%] bg-gradient-to-r from-neonCyan via-neonPink to-neonGreen rounded-full"></div>
+</div>
+</div>
+</header>
 
-      <div class="hex-layout">
-        <svg class="nen-hex" id="nenHex" viewBox="-155 -145 310 290" aria-label="Hexágono RIASEC"></svg>
-        <div class="info-box" id="axisDetail"></div>
-      </div>
-    </section>
+<!-- GRADE PRINCIPAL: SKILL TREE COM TRAVA NEON + SIMULADOR DE COMBOS -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- ABA 2: PROFISSÕES RECOMENDADAS + CATÁLOGO + BUSCA LIVRE -->
-    <section class="card" id="tab-careers" hidden>
-      <div class="card-title">
-        <span>Profissões Recomendadas para o Seu Gráfico</span>
-      </div>
-      <p class="sub" id="recSubtitle"></p>
-      <div class="rec-grid" id="recommendedGrid"></div>
+<!-- SKILL TREE SEQUENCIAL (7 COLUNAS) -->
+<section class="lg:col-span-7 rounded-2xl border border-white/10 bg-cardGlass backdrop-blur-md p-6 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-neonCyan shadow-cyanGlow"></span>
+Árvore de Habilidades (Trava Sequencial)
+</h2>
+<span class="text-xs text-slate-400">Sprint sugerido: 12 min</span>
+</div>
 
-      <div class="card-title" style="margin-top: 6px;">
-        <span>Todas as Profissões Disponíveis na Beta</span>
-      </div>
-      <div class="chips" id="allProfChips"></div>
+<div id="skill-tree" class="space-y-3"></div>
+</section>
 
-      <div class="custom-stack">
-        <strong style="font-size: 0.92rem;">Digitar outra profissão personalizada</strong>
-        <input type="text" id="customProfInput" placeholder="Ex.: Engenheiro Biomédico, Roteirista, Arquiteto, Cientista de Dados..." />
-        <div class="custom-controls">
-          <select id="customAxisSelect" aria-label="Eixo principal da profissão">
-            <option value="I">Eixo I — Investigativo (Análise, Pesquisa, Tech)</option>
-            <option value="E">Eixo E — Empreendedor (Negócios, Produto, Liderança)</option>
-            <option value="R">Eixo R — Realista (Hardware, Engenharia, Prática Física)</option>
-            <option value="S">Eixo S — Social (Pessoas, Saúde, Educação, Psicologia)</option>
-            <option value="A">Eixo A — Artístico (Design, Arte, Narrativa, Mídia)</option>
-            <option value="C">Eixo C — Convencional (Finanças, Operações, Organização)</option>
-          </select>
-          <button type="button" class="btn btn-primary" id="loadCustomProfBtn">Gerar Trilha</button>
-        </div>
-      </div>
-    </section>
+<!-- SIMULADOR DE COMBOS DE PAIXÕES (5 COLUNAS) -->
+<section class="lg:col-span-5 rounded-2xl border border-neonPink/30 bg-cardGlass backdrop-blur-md p-6 shadow-pinkGlow flex flex-col justify-between space-y-5">
+<div class="space-y-4">
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-neonPink">Multipotencialidade</span>
+<h2 class="text-lg font-bold mt-1">Simulador de Combos de Paixões</h2>
+<p class="text-xs text-slate-300 mt-1">
+Escolha até 3 áreas que você ama e clique em <strong>Fundir Paixões</strong> para gerar rotas híbridas reais.
+</p>
+</div>
 
-    <!-- ABA 3: CONTEÚDO APROFUNDADO (BASE + ESPECIALISTA) -->
-    <section class="card" id="tab-study" hidden></section>
+<div id="passion-tags" class="flex flex-wrap gap-2">
+<!-- Preenchido via JS -->
+</div>
 
-    <!-- ABA 4: SIMULADO DE DIA A DIA (ADIADO PARA ETAPA COM CENAS VISUAIS) -->
-    <section class="card" id="tab-sim" hidden>
-      <div class="card-title">
-        <span>Simulado de Dia a Dia (Próxima Etapa)</span>
-      </div>
-      <div class="notice-box">
-        <strong style="color: var(--text);">Reservado para a fase de cenas visuais e história</strong>
-        <p>
-          Como você sugeriu, o simulador de dia a dia vai entrar mais para frente quando montarmos cenas de história mais elaboradas e com apoio visual/ilustrado — evitando colocar uma versão simples demais agora ou poluir as abas atuais.
-        </p>
-        <p>
-          Enquanto isso, use a aba <strong>2. Profissões</strong> para ver as recomendações do seu gráfico e a aba <strong>3. Estudo & Especialista</strong> para explorar o conteúdo completo da área escolhida.
-        </p>
-      </div>
-    </section>
-  </div>
+<button
+id="btn-fuse"
+class="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-neonPink to-neonCyan text-slate-950 hover:opacity-95 transition cursor-pointer">
+⚡ Fundir Paixões
+</button>
 
-  <script>
-    const SCALE_LABELS = [
-      { val: 1, label: "Pouco" },
-      { val: 2, label: "Baixo" },
-      { val: 3, label: "Médio" },
-      { val: 4, label: "Alto" },
-      { val: 5, label: "Muito" }
-    ];
+<div id="fusion-result" class="rounded-xl bg-slate-950/80 border border-neonCyan/30 p-4 space-y-2">
+<p class="text-xs text-slate-400">Selecione 2 ou 3 áreas e clique em <strong>Fundir Paixões</strong>.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
 
-    const AXES = [
-      {
-        code: "I",
-        name: "Investigativo",
-        desc: "Curiosidade por entender como as coisas funcionam por dentro, investigar causas e testar hipóteses.",
-        studyAdaptation: "Como você tem força em Investigativo (I), vale estudar começando pelos fundamentos, causas e experimentos práticos antes de apenas decorar resumos."
-      },
-      {
-        code: "E",
-        name: "Empreendedor",
-        desc: "Iniciativa para tirar ideias do papel, tomar decisões, liderar projetos e resolver problemas reais.",
-        studyAdaptation: "Como você tem força em Empreendedor (E), o estudo rende mais quando você conecta cada tema a um projeto, caso real ou decisão prática."
-      },
-      {
-        code: "R",
-        name: "Realista",
-        desc: "Afinidade com ferramentas concretas, protótipos, testes práticos e resultados palpáveis.",
-        studyAdaptation: "Como você tem força em Realista (R), priorize construir protótipos, testar ferramentas e resolver problemas práticos logo nos primeiros passos."
-      },
-      {
-        code: "S",
-        name: "Social",
-        desc: "Interesse em pessoas, comunicação, ensino, saúde, comportamento e impacto humano.",
-        studyAdaptation: "Como você tem força em Social (S), ajuda muito estudar por casos humanos reais, debates e explicando o conteúdo com as suas palavras."
-      },
-      {
-        code: "A",
-        name: "Artístico",
-        desc: "Criatividade, expressão visual/narrativa, design, originalidade e exploração de novas formas.",
-        studyAdaptation: "Como você tem força em Artístico (A), comece explorando referências, padrões visuais ou narrativas antes de mergulhar nas regras rígidas."
-      },
-      {
-        code: "C",
-        name: "Convencional",
-        desc: "Organização, estrutura, dados, processos claros, regras e consistência operacional.",
-        studyAdaptation: "Como você tem força em Convencional (C), estruturar tópicos em etapas claras, tabelas e checklists ajuda você a manter constância."
-      }
-    ];
+<script>
+// 1. Dados das Missões com Trava Sequencial
+const missions = [
+{ id: 1, title: 'Fase 1: Quebrar o monstro em passos de 8 min', xp: 120, status: 'completed', tag: 'Iniciação' },
+{ id: 2, title: 'Fase 2: Protótipo jogável em 1 sprint de 12 min', xp: 180, status: 'active', tag: 'Foco Ativo' },
+{ id: 3, title: 'Fase 3: Publicar versão 0.1 e testar', xp: 250, status: 'locked', tag: 'Bloqueada' },
+{ id: 4, title: 'Fase 4: Combinar com outra área de interesse', xp: 320, status: 'locked', tag: 'Bloqueada' }
+ ];
 
-    const QUIZ_12 = [
-      { id: "q1", axis: "I", text: "1. Gosto de investigar por que um sistema, fenômeno ou ideia funciona de determinado jeito." },
-      { id: "q2", axis: "I", text: "2. Sinto curiosidade em analisar dados, testes ou hipóteses até achar a causa real do problema." },
-      { id: "q3", axis: "E", text: "3. Gosto de assumir iniciativa, propor caminhos e transformar ideias em ação prática." },
-      { id: "q4", axis: "E", text: "4. Tenho interesse em estratégia, convencer pessoas ou estruturar projetos que gerem resultado." },
-      { id: "q5", axis: "R", text: "5. Prefiro mexer em ferramentas, protótipos, equipamentos ou testes concretos do que ficar só na teoria." },
-      { id: "q6", axis: "R", text: "6. Gosto de ver algo funcionando na prática, montado ou ajustado com minhas próprias mãos." },
-      { id: "q7", axis: "S", text: "7. Sinto facilidade ou interesse em ajudar pessoas, ouvir relatos e entender comportamentos." },
-      { id: "q8", axis: "S", text: "8. Gosto de ensinar, trocar ideias ou trabalhar em temas ligados a saúde, educação ou convivência." },
-      { id: "q9", axis: "A", text: "9. Gosto de criar, desenhar, escrever, compor ou pensar em soluções visuais e originais." },
-      { id: "q10", axis: "A", text: "10. Costumo notar estética, ritmo, narrativa ou formas diferentes de expressar uma mesma ideia." },
-      { id: "q11", axis: "C", text: "11. Gosto de organizar informações, criar padrões e ter clareza de regras, metas ou registros." },
-      { id: "q12", axis: "C", text: "12. Sinto segurança quando há processos bem definidos, conferência de detalhes e ordem." }
-    ];
+function renderMissions() {
+const container = document.getElementById('skill-tree');
+container.innerHTML = missions.map((m, idx) => {
+const isCompleted = m.status === 'completed';
+const isActive = m.status === 'active';
+const isLocked = m.status === 'locked';
 
-    const PROFESSIONS = [
-      {
-        id: "dev-ia",
-        name: "Desenvolvedor de Software & IA",
-        axis: "I",
-        secondaryAxis: "R",
-        whyMatch: "Combina investigação técnica profunda (I) com construção prática de sistemas e modelos (R).",
-        entryStudy: [
-          "Lógica de programação, variáveis, condicionais, laços e funções",
-          "Estruturas de dados (arrays, listas, dicionários, árvores) e complexidade de algoritmos",
-          "Versionamento com Git/GitHub, linha de comando e fundamentos de redes/HTTP",
-          "Bancos de dados relacionais (SQL) e modelagem básica de tabelas",
-          "Fundamentos de Python, estatística descritiva, probabilidade e manipulação de dados",
-          "Primeiros projetos práticos: APIs simples, automações e consumo de modelos/APIs de IA"
-        ],
-        specialistStudy: [
-          "Arquitetura de software, microsserviços, sistemas distribuídos e filas de mensagens",
-          "Machine Learning supervisionado/não supervisionado, validação cruzada e engenharia de features",
-          "Deep Learning, redes neurais, Transformers, embeddings, RAG e fine-tuning de LLMs",
-          "Avaliação de modelos (métricas, benchmarks, redução de alucinações e testes de regressão)",
-          "MLOps, deploy em nuvem, dockerização, observabilidade, latência e otimização de custos",
-          "Segurança de aplicações, privacidade de dados e governança técnica em produção"
-        ]
-      },
-      {
-        id: "psicologo-neuro",
-        name: "Psicólogo / Neuropsicólogo",
-        axis: "S",
-        secondaryAxis: "I",
-        whyMatch: "Une acolhimento e escuta humana (S) com investigação rigorosa de processos cognitivos e emocionais (I).",
-        entryStudy: [
-          "História da psicologia, ética profissional, sigilo e fundamentos do atendimento humano",
-          "Desenvolvimento humano (infância, adolescência, vida adulta e envelhecimento)",
-          "Processos psicológicos básicos: atenção, memória, percepção, emoção, motivação e linguagem",
-          "Principais abordagens teóricas (Terapia Cognitivo-Comportamental, comportamental, humanista, sistêmica)",
-          "Psicopatologia introdutória, regulação emocional, estresse e saúde mental",
-          "Técnicas de entrevista inicial, escuta ativa, formulação de caso e registro ético"
-        ],
-        specialistStudy: [
-          "Neuroanatomia funcional e neuropsicologia clínica das funções executivas, atenção e memória",
-          "Avaliação neuropsicológica: aplicação, correção, interpretação psicométrica e laudos",
-          "Compreensão clínica de neurodivergências (como TDAH e TEA) e transtornos do humor/ansiedade",
-          "Intervenções terapêuticas avançadas e manejo de casos complexos ou comorbidades",
-          "Metodologia de pesquisa científica em psicologia e leitura crítica de evidências clínicas",
-          "Supervisão clínica contínua, atuação multidisciplinar e prevenção de burnout profissional"
-        ]
-      },
-      {
-        id: "product-manager",
-        name: "Product Manager (Gestão de Produto)",
-        axis: "E",
-        secondaryAxis: "C",
-        whyMatch: "Junta visão de negócio, prioridade e iniciativa (E) com organização de métricas e roadmap (C).",
-        entryStudy: [
-          "Papel de produto, discovery (entrevistas com usuários) e identificação de problemas reais",
-          "Proposta de valor, definição de público-alvo e escopo enxuto (MVP)",
-          "Métricas de produto (ativação, retenção, conversão, funil) e leitura de dados básicos",
-          "Noções de UX, prototipagem e colaboração com design e engenharia",
-          "Metodologias ágeis (Scrum/Kanban), priorização de backlog e escrita de requisitos claros",
-          "Comunicação executiva, alinhamento de expectativas e gestão de trade-offs"
-        ],
-        specialistStudy: [
-          "Estratégia de produto de longo prazo, posicionamento de mercado e vantagem competitiva",
-          "Growth loops, retenção avançada, análise de coortes, experimentos A/B e significância estatística",
-          "Modelos de monetização, precificação, unit economics e viabilidade financeira do produto",
-          "Gestão de múltiplos produtos/plataformas e governança de discovery contínuo",
-          "Liderança de influência sem autoridade formal e desenvolvimento de times de produto",
-          "Tomada de decisão sob incerteza, gestão de crises de produto e pivotagem baseada em evidências"
-        ]
-      },
-      {
-        id: "ux-game-designer",
-        name: "UX / Game Designer de Experiências",
-        axis: "A",
-        secondaryAxis: "S",
-        whyMatch: "Combina criação estética e narrativa (A) com empatia e entendimento do comportamento do usuário (S).",
-        entryStudy: [
-          "Fundamentos de design visual: tipografia, cores, contraste, espaçamento, hierarquia e grid",
-          "Arquitetura da informação, fluxos de navegação, wireframes e prototipagem no Figma",
-          "Mecânicas básicas de jogos/interação: regras, feedback, ritmo, dificuldade e recompensa",
-          "Pesquisa com usuários: roteiros de teste, observação de uso e identificação de atritos",
-          "Acessibilidade digital (contraste, leitura por tela, navegação por teclado) e usabilidade",
-          "Documentação de fluxos e entrega limpa de protótipos para desenvolvimento"
-        ],
-        specialistStudy: [
-          "Design Systems escaláveis: tokens, componentes reutilizáveis, variantes e documentação viva",
-          "Psicologia da atenção, carga cognitiva, curva de aprendizado e engajamento saudável",
-          "Economia de sistemas interativos, balanceamento avançado e progressão de longo prazo",
-          "Pesquisa qualitativa e quantitativa aprofundada, mapas de jornada e testes moderados/não moderados",
-          "Microinterações, motion design funcional e prototipagem de alta fidelidade/interativa",
-          "Estratégia de experiência ponta a ponta e alinhamento entre experiência do usuário e negócio"
-        ]
-      },
-      {
-        id: "eng-mecatronica",
-        name: "Engenheiro Mecatrônico / Automação",
-        axis: "R",
-        secondaryAxis: "I",
-        whyMatch: "Une montagem e testes físicos concretos (R) com física, matemática e diagnóstico técnico (I).",
-        entryStudy: [
-          "Matemática aplicada (cálculo, álgebra, trigonometria) e física (cinemática, dinâmica, eletromagnetismo)",
-          "Circuitos elétricos em corrente contínua/alternada, lei de Ohm, resistores, capacitores e multímetro",
-          "Eletrônica digital, portas lógicas, sensores (temperatura, distância, luz) e atuadores (motores, servos)",
-          "Microcontroladores (Arduino/ESP32), leitura de sinais analógicos/digitais e programação embarcada",
-          "Desenho técnico, modelagem CAD 3D e noções de usinagem, impressão 3D e materiais",
-          "Montagem de protótipos em bancada e diagnóstico passo a passo de falhas físicas/elétricas"
-        ],
-        specialistStudy: [
-          "Teoria de controle clássico e moderno (PID, espaço de estados, estabilidade e resposta em frequência)",
-          "Robótica móvel e manipuladores: cinemática direta/inversa, trajetórias e planejamento de movimento",
-          "Sistemas embarcados em tempo real (RTOS), barramentos industriais (CAN, Modbus, I2C, SPI)",
-          "Visão computacional aplicada à automação, fusão sensorial e filtragem de ruído (Kalman)",
-          "Automação industrial, CLPs/IHMs, segurança de máquinas (normas técnicas) e confiabilidade",
-          "Projeto de produto mecatrônico completo: gestão térmica, vibração, testes ambientais e escalonamento"
-        ]
-      },
-      {
-        id: "analista-fin-ops",
-        name: "Analista Financeiro & Operações",
-        axis: "C",
-        secondaryAxis: "E",
-        whyMatch: "Une organização, números e processos (C) com visão prática de eficiência e resultado (E).",
-        entryStudy: [
-          "Contabilidade básica, plano de contas, regime de caixa vs. competência e demonstrativos (DRE/Balanço)",
-          "Fluxo de caixa diário/mensal, capital de giro, custos fixos/variáveis e margem de contribuição",
-          "Planilhas eletrônicas avançadas (fórmulas, tabelas dinâmicas, limpeza de dados) e dashboards básicos",
-          "Mapeamento de processos (passo a passo, gargalos, entradas e saídas) e rotinas operacionais",
-          "Indicadores de desempenho (KPIs), controle de estoque, prazos e rotinas administrativas/fiscais",
-          "Elaboração de relatórios objetivos para apoiar decisões do dia a dia"
-        ],
-        specialistStudy: [
-          "Planejamento financeiro e análise (FP&A), orçamento matricial, projeções de cenários e valuation",
-          "Análise de investimentos, risco, estrutura de capital, tesouraria e governança financeira",
-          "Otimização operacional avançada (Lean, Six Sigma, teoria das restrições e redução de desperdícios)",
-          "Automação de rotinas analíticas, integração de dados e modelagem financeira robusta",
-          "Auditoria interna, controles internos, compliance, gestão de riscos e prevenção a fraudes",
-          "Aconselhamento estratégico à liderança para expansão sustentável e proteção de margem"
-        ]
-      }
-    ];
+const cardStyle = isCompleted
+? 'border-neonGreen/40 bg-neonGreen/5'
+: isActive
+? 'border-neonCyan bg-slate-900/90 shadow-cyanGlow'
+: 'border-neonPink/30 bg-slate-950/60 opacity-75';
 
-    let quizAnswers = {};
-    QUIZ_12.forEach((q) => { quizAnswers[q.id] = 3; });
+const badgeStyle = isCompleted
+? 'bg-neonGreen/20 text-neonGreen border-neonGreen/40'
+: isActive
+? 'bg-neonCyan/20 text-neonCyan border-neonCyan/40'
+: 'bg-neonPink/15 text-neonPink border-neonPink/40';
 
-    let scores = { I: 6, E: 6, R: 6, S: 6, A: 6, C: 6 };
-    let selectedAxis = "I";
-    let currentProf = PROFESSIONS[0];
-    let activeTab = "profile";
+return &lt;div class="rounded-xl border ${cardStyle} p-4 flex items-center justify-between gap-3 transition">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${badgeStyle}"&gt; ${isLocked ? '🔒 ' + m.tag : isCompleted ? '✓ Concluída' : '⚡ ' + m.tag}
+</span>
+<span class="text-xs font-semibold text-neonCyan">+${m.xp} XP&lt;/span&gt; &lt;/div&gt; &lt;p class="font-bold text-sm text-white"&gt;${m.title}</p>
+</div>
 
-    function buildCustomProf(name, axisCode) {
-      const axObj = AXES.find((a) => a.code === axisCode) || AXES[0];
-      return {
-        id: "custom-" + Date.now(),
-        name,
-        axis: axisCode,
-        secondaryAxis: "I",
-        whyMatch: `Trilha gerada com foco principal em ${axObj.name} (${axObj.code}) para você explorar a área por camadas.`,
-        entryStudy: [
-          `Panorama geral de ${name}: o que a área faz, quais problemas resolve e onde atua`,
-          `Vocabulário técnico, conceitos fundamentais e regras básicas de ${name}`,
-          `Ferramentas iniciais mais usadas por quem está começando em ${name}`,
-          `Leitura de exemplos reais, estudos de caso simples e erros comuns de iniciantes`,
-          `Exercícios práticos guiados para fixar os fundamentos sem depender de decoreba`,
-          `Primeiro mini-projeto ou portfólio inicial demonstrando domínio da base`
-        ],
-        specialistStudy: [
-          `Resolução de problemas complexos, ambíguos e de alto impacto em ${name}`,
-          `Aprofundamento teórico avançado e domínio das nuances que diferenciam seniores/especialistas`,
-          `Metodologias próprias de diagnóstico, otimização, qualidade e tomada de decisão`,
-          `Análise de cenários críticos, prevenção de falhas e gestão de riscos da especialidade`,
-          `Atualização contínua com pesquisas, padrões da indústria e novas ferramentas da área`,
-          `Mentoria, liderança técnica ou criação de soluções/projetos autorais de referência`
-        ]
-      };
-    }
+${isActive ?
+<button onclick="completeMission( {idx}</span>
+:
+<span class="shrink-0 text-xs font-semibold text-neonGreen">Feito</span>
+} &lt;/div&gt;;
+}).join('');
+}
 
-    function computeScoresFromQuiz() {
-      const sums = { I: 0, E: 0, R: 0, S: 0, A: 0, C: 0 };
-      QUIZ_12.forEach((q) => {
-        sums[q.axis] += Number(quizAnswers[q.id] || 3);
-      });
-      // Cada eixo tem 2 perguntas de 1 a 5 (soma de 2 a 10). Convertendo para escala 1 a 10:
-      AXES.forEach((ax) => {
-        scores[ax.code] = sums[ax.code];
-      });
-    }
+window.completeMission = function(id) {
+const index = missions.findIndex(item => item.id === id);
+if (index === -1 || missions[index].status !== 'active') return;
+missions[index].status = 'completed';
+if (missions[index + 1]) {
+missions[index + 1].status = 'active';
+}
+renderMissions();
+};
 
-    function getRankedAxes() {
-      return [...AXES].sort((a, b) => scores[b.code] - scores[a.code]);
-    }
+// 2. Simulador de Combos de Paixões
+const passions = ['Jogos', 'Biologia', 'Desenho', 'Código', 'Música', 'Psicologia'];
+const selected = new Set(['Jogos', 'Biologia']);
 
-    function getRecommendedProfessions() {
-      const ranked = getRankedAxes();
-      const top1 = ranked[0].code;
-      const top2 = ranked[1].code;
+const comboCatalog = {
+'Biologia+Jogos': {
+career: 'Game Designer de Simulação Ecológica / Educação Interativa',
+project: 'Criar um mini-jogo de cadeia alimentar ou evolução com regras reais.',
+course: 'Introdução a Game Engines + Ecologia Aplicada'
+},
+'Código+Desenho': {
+career: 'Creative Technologist / UI & Shader Developer',
+project: 'Fazer uma animação interativa ou site visual no navegador em 1 semana.',
+course: 'HTML/CSS/JS Criativo + Design de Interfaces'
+},
+'Jogos+Psicologia': {
+career: 'UX Researcher / Designer de Sistemas Comportamentais',
+project: 'Mapear loops de recompensa e atenção em mini-desafios.',
+course: 'Psicologia Cognitiva + Design Centrado no Usuário'
+}
+};
 
-      return [...PROFESSIONS]
-        .map((p) => {
-          let fitScore = 0;
-          if (p.axis === top1) fitScore += 20;
-          if (p.axis === top2) fitScore += 12;
-          if (p.secondaryAxis === top1) fitScore += 8;
-          if (p.secondaryAxis === top2) fitScore += 5;
-          fitScore += scores[p.axis];
-          return { ...p, fitScore };
-        })
-        .sort((a, b) => b.fitScore - a.fitScore)
-        .slice(0, 3);
-    }
+function renderPassions() {
+const box = document.getElementById('passion-tags');
+box.innerHTML = passions.map(p => {
+const active = selected.has(p);
+return &lt;button type="button" onclick="togglePassion('${p}')"
+class="px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${ active ? 'bg-neonCyan/20 text-neonCyan border-neonCyan shadow-cyanGlow' : 'bg-slate-900 text-slate-300 border-white/10 hover:border-neonPink/50' }"&gt; ${active ? '✦ ' : ''}${p} &lt;/button&gt;;
+}).join('');
+}
 
-    function polarToCartesian(angleDeg, radius) {
-      const rad = ((angleDeg - 90) * Math.PI) / 180;
-      return { x: Math.cos(rad) * radius, y: Math.sin(rad) * radius };
-    }
+window.togglePassion = function(p) {
+if (selected.has(p)) {
+selected.delete(p);
+} else if (selected.size < 3) {
+selected.add(p);
+}
+renderPassions();
+};
 
-    function renderHexagon() {
-      const svg = document.getElementById("nenHex");
-      const maxR = 100;
-      let html = "";
+document.getElementById('btn-fuse').addEventListener('click', () => {
+const list = Array.from(selected);
+const resultEl = document.getElementById('fusion-result');
+if (list.length < 2) {
+resultEl.innerHTML = <p class="text-xs text-neonPink font-semibold"&gt;Escolha pelo menos 2 áreas para fundir.&lt;/p>;
+return;
+}
+const key = [...list].sort().join('+');
+const match = comboCatalog[key] || {
+career: Especialista Híbrido em ${list.join(' + ')}, project:Mini-projeto de 7 dias unindo ${list[0]} e ${list[1]} com entrega pública., course:Trilha prática de fundamentos em ${list.join(', ')}
+};
 
-      [0.2, 0.4, 0.6, 0.8, 1].forEach((f) => {
-        const pts = AXES.map((_, i) => {
-          const p = polarToCartesian(i * 60, maxR * f);
-          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
-        }).join(" ");
-        html += `<polygon points="${pts}" fill="none" stroke="#27344a" stroke-width="1" />`;
-      });
+resultEl.innerHTML = &lt;div class="text-xs font-extrabold text-neonGreen uppercase"&gt;Combo Gerado: ${list.join(' + ')}</div>
+<p class="text-sm font-bold text-white">${match.career}&lt;/p&gt; &lt;p class="text-xs text-slate-300"&gt;&lt;strong class="text-neonCyan"&gt;Projeto real:&lt;/strong&gt; ${match.project}</p>
+<p class="text-xs text-slate-400"><strong class="text-slate-200">Estudo curto:</strong> ${match.course}&lt;/p&gt;;
+});
 
-      AXES.forEach((ax, i) => {
-        const ang = i * 60;
-        const outer = polarToCartesian(ang, maxR);
-        const pos = polarToCartesian(ang, maxR + 24);
-        const val = scores[ax.code];
-        const isSel = selectedAxis === ax.code;
-
-        html += `<line x1="0" y1="0" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="#27344a" stroke-width="1" />`;
-        html += `
-          <g class="axis-hit" data-axis="${ax.code}">
-            <circle cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="18" fill="${isSel ? "rgba(56,189,248,0.24)" : "#131a26"}" stroke="${isSel ? "#38bdf8" : "#334155"}" stroke-width="1.5" />
-            <text x="${pos.x.toFixed(1)}" y="${(pos.y - 1).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#eef3fb" font-size="12" font-weight="700">${ax.code}</text>
-            <text x="${pos.x.toFixed(1)}" y="${(pos.y + 11).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#9fb0c9" font-size="9">${val}/10</text>
-          </g>
-        `;
-      });
-
-      const polyPts = AXES.map((ax, i) => {
-        const r = maxR * (scores[ax.code] / 10);
-        const p = polarToCartesian(i * 60, r);
-        return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
-      }).join(" ");
-
-      html += `<polygon points="${polyPts}" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="2.5" />`;
-
-      AXES.forEach((ax, i) => {
-        const r = maxR * (scores[ax.code] / 10);
-        const p = polarToCartesian(i * 60, r);
-        html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#a855f7" stroke="#eef3fb" stroke-width="1.2" />`;
-      });
-
-      svg.innerHTML = html;
-
-      svg.querySelectorAll(".axis-hit").forEach((el) => {
-        el.addEventListener("click", () => {
-          selectedAxis = el.getAttribute("data-axis");
-          renderHexagon();
-          renderAxisDetail();
-        });
-      });
-    }
-
-    function renderAxisDetail() {
-      const ax = AXES.find((a) => a.code === selectedAxis) || AXES[0];
-      const ranked = getRankedAxes();
-      const topTwo = `${ranked[0].name} (${ranked[0].code}) e ${ranked[1].name} (${ranked[1].code})`;
-
-      document.getElementById("axisDetail").innerHTML = `
-        <strong>Eixo selecionado: ${ax.code} — ${ax.name} (${scores[ax.code]}/10)</strong>
-        <p>${ax.desc}</p>
-        <p class="sub">${ax.studyAdaptation}</p>
-        <p class="sub"><strong>Destaques atuais do seu gráfico:</strong> ${topTwo}</p>
-        <div style="padding-top: 4px;">
-          <button type="button" class="btn btn-primary" id="goToCareersFromHex">Ver Profissões para o Meu Gráfico →</button>
-        </div>
-      `;
-
-      document.getElementById("goToCareersFromHex").addEventListener("click", () => {
-        switchTab("careers");
-      });
-    }
-
-    function renderQuiz12() {
-      const box = document.getElementById("quizContainer");
-      box.innerHTML = `
-        <strong style="font-size:0.95rem;">Questionário de 12 Itens — Selecione de 1 a 5 em cada pergunta</strong>
-        ${QUIZ_12.map((q) => `
-          <div class="q-item">
-            <div class="q-text">${q.text}</div>
-            <div class="scale-grid">
-              ${SCALE_LABELS.map((s) => `
-                <button type="button" class="scale-btn ${Number(quizAnswers[q.id]) === s.val ? "active" : ""}" data-qid="${q.id}" data-qval="${s.val}">
-                  <span class="num">${s.val}</span>
-                  <span>${s.label}</span>
-                </button>
-              `).join("")}
-            </div>
-          </div>
-        `).join("")}
-        <button type="button" class="btn btn-primary" id="saveQuizBtn">Salvar Perfil, Recolher Quiz e Atualizar Recomendações</button>
-      `;
-
-      box.querySelectorAll(".scale-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const qid = btn.getAttribute("data-qid");
-          const qval = Number(btn.getAttribute("data-qval"));
-          quizAnswers[qid] = qval;
-          renderQuiz12();
-        });
-      });
-
-      document.getElementById("saveQuizBtn").addEventListener("click", () => {
-        computeScoresFromQuiz();
-        const ranked = getRankedAxes();
-        selectedAxis = ranked[0].code;
-        currentProf = getRecommendedProfessions()[0] || PROFESSIONS[0];
-        box.hidden = true;
-        renderHexagon();
-        renderAxisDetail();
-        renderCareersTab();
-        renderStudyTab();
-      });
-    }
-
-    function renderCareersTab() {
-      const ranked = getRankedAxes();
-      const recs = getRecommendedProfessions();
-
-      document.getElementById("recSubtitle").textContent =
-        `Com base no seu gráfico atual (destaques em ${ranked[0].name} [${ranked[0].code}] e ${ranked[1].name} [${ranked[1].code}]), estas áreas têm maior aderência para você testar:`;
-
-      document.getElementById("recommendedGrid").innerHTML = recs.map((p, idx) => `
-        <div class="rec-card ${currentProf.id === p.id ? "active-prof" : ""}">
-          <span class="badge" style="width:fit-content;">#${idx + 1} Compatível · Eixo ${p.axis}</span>
-          <strong style="font-size:0.98rem;">${p.name}</strong>
-          <p class="sub">${p.whyMatch}</p>
-          <button type="button" class="btn ${currentProf.id === p.id ? "btn-primary" : ""}" data-select-prof="${p.id}">
-            ${currentProf.id === p.id ? "Selecionada · Ver Conteúdo" : "Abrir Trilha Completa"}
-          </button>
-        </div>
-      `).join("");
-
-      document.getElementById("allProfChips").innerHTML = PROFESSIONS.map((p) => `
-        <button type="button" class="chip ${currentProf.id === p.id ? "selected" : ""}" data-select-prof="${p.id}">
-          [${p.axis}] ${p.name}
-        </button>
-      `).join("");
-
-      document.querySelectorAll("[data-select-prof]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-select-prof");
-          const found = PROFESSIONS.find((item) => item.id === id);
-          if (found) {
-            currentProf = found;
-            renderCareersTab();
-            renderStudyTab();
-            switchTab("study");
-          }
-        });
-      });
-    }
-
-    function renderStudyTab() {
-      const ranked = getRankedAxes();
-      const userTop = ranked[0];
-      const profAxisObj = AXES.find((a) => a.code === currentProf.axis) || AXES[0];
-      const hasGap = currentProf.axis !== userTop.code;
-
-      document.getElementById("tab-study").innerHTML = `
-        <div class="banner">
-          <div class="card-title">
-            <span>${currentProf.name}</span>
-            <span class="badge">Eixo da Área: ${profAxisObj.name} (${profAxisObj.code})</span>
-          </div>
-          <p class="sub">
-            <strong>Seu eixo mais alto no gráfico:</strong> ${userTop.name} (${userTop.code}) — ${userTop.studyAdaptation}
-          </p>
-          ${hasGap ? `
-            <p class="sub">
-              <strong>Ajuste de ponte (${userTop.code} → ${profAxisObj.code}):</strong> como essa profissão puxa o eixo <strong>${profAxisObj.name} (${profAxisObj.code})</strong>, use seu lado <strong>${userTop.name} (${userTop.code})</strong> como porta de entrada para não travar nos tópicos mais formais ou estruturados da área.
-            </p>
-          ` : ""}
-        </div>
-
-        <div class="study-columns">
-          <div class="study-box">
-            <h3>Base para Entrar na Área (${currentProf.entryStudy.length} blocos)</h3>
-            <ul>
-              ${currentProf.entryStudy.map((item) => `<li>${item}</li>`).join("")}
-            </ul>
-          </div>
-          <div class="study-box">
-            <h3>Caminho para Ser Especialista (${currentProf.specialistStudy.length} blocos)</h3>
-            <ul>
-              ${currentProf.specialistStudy.map((item) => `<li>${item}</li>`).join("")}
-            </ul>
-          </div>
-        </div>
-      `;
-    }
-
-    function switchTab(tabName) {
-      activeTab = tabName;
-      document.querySelectorAll(".nav-tab").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
-      });
-      ["profile", "careers", "study", "sim"].forEach((name) => {
-        document.getElementById(`tab-${name}`).hidden = name !== tabName;
-      });
-    }
-
-    document.querySelectorAll(".nav-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        switchTab(btn.getAttribute("data-tab"));
-      });
-    });
-
-    document.getElementById("toggleQuizBtn").addEventListener("click", () => {
-      const q = document.getElementById("quizContainer");
-      q.hidden = !q.hidden;
-      if (!q.hidden) renderQuiz12();
-    });
-
-    document.getElementById("loadCustomProfBtn").addEventListener("click", () => {
-      const name = document.getElementById("customProfInput").value.trim();
-      const axisCode = document.getElementById("customAxisSelect").value;
-      if (!name) return;
-      currentProf = buildCustomProf(name, axisCode);
-      renderCareersTab();
-      renderStudyTab();
-      switchTab("study");
-    });
-
-    computeScoresFromQuiz();
-    renderHexagon();
-    renderAxisDetail();
-    renderCareersTab();
-    renderStudyTab();
-  </script>
+renderMissions();
+renderPassions();
+document.getElementById('btn-fuse').click();
+</script>
 </body>
 </html>
