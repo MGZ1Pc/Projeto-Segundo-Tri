@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beta — Simulador de Profissões & Estudo Adaptativo</title>
+  <title>Beta — Perfil Nen, Profissões & Trilha de Estudo</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -11,12 +11,11 @@
       --panel-2: #192232;
       --border: #27344a;
       --text: #eef3fb;
-      --muted: #9fb0c9;
+      --muted: #a6b7d1;
       --accent: #38bdf8;
       --accent-2: #a855f7;
       --good: #22c55e;
       --warn: #f59e0b;
-      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,22 +25,22 @@
       background: radial-gradient(circle at top, #131c2e 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 14px 48px;
-      line-height: 1.5;
+      padding: 18px 14px 52px;
+      line-height: 1.55;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 980px;
       margin: 0 auto;
       display: grid;
-      gap: 18px;
+      gap: 16px;
     }
 
     header {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -49,21 +48,10 @@
       gap: 12px;
     }
 
-    header h1 {
-      font-size: 1.25rem;
-      letter-spacing: -0.01em;
-    }
+    header h1 { font-size: 1.2rem; }
+    header p { color: var(--muted); font-size: 0.9rem; }
 
-    header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .badge-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .badge {
       background: var(--panel-2);
@@ -74,15 +62,36 @@
       border-radius: 999px;
     }
 
-    .grid-main {
+    .nav-tabs {
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
     }
 
-    @media (max-width: 900px) {
-      .grid-main { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .nav-tabs { grid-template-columns: 1fr 1fr; }
+    }
+
+    .nav-tab {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .nav-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .nav-tab.future {
+      opacity: 0.72;
     }
 
     .card {
@@ -95,57 +104,52 @@
     }
 
     .card-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    .sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
+    .sub { color: var(--muted); font-size: 0.9rem; }
 
     .btn {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
-      font-size: 0.87rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s ease;
     }
 
-    .btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn:hover { border-color: var(--accent); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border: none;
       color: #06101c;
+      font-weight: 700;
     }
 
     /* Hexágono */
-    .hex-wrap {
+    .hex-layout {
       display: grid;
-      gap: 12px;
-      justify-items: center;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hex-layout { grid-template-columns: 1fr; justify-items: center; }
     }
 
     svg.nen-hex {
       width: 100%;
-      max-width: 310px;
+      max-width: 300px;
       height: auto;
       overflow: visible;
     }
@@ -157,36 +161,65 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.87rem;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
     }
 
     .info-box strong { color: var(--accent); }
 
-    /* Quiz */
+    /* Quiz 12 itens */
     .quiz-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       display: grid;
-      gap: 10px;
+      gap: 14px;
     }
 
-    .scale-row {
-      display: flex;
+    .q-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .q-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
     }
 
+    @media (max-width: 560px) {
+      .scale-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     .scale-btn {
-      flex: 1;
-      padding: 7px;
+      padding: 8px 6px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--panel);
+      background: var(--panel-2);
       color: var(--text);
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
+      display: grid;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .scale-btn span.num {
+      font-size: 0.95rem;
+      font-weight: 800;
     }
 
     .scale-btn.active {
@@ -195,88 +228,14 @@
       border-color: var(--accent);
     }
 
-    /* Seletor de profissão */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .chip.selected {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
-      color: #bae6fd;
-      font-weight: 600;
-    }
-
-    .custom-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    input[type="text"], select, textarea {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 0.89rem;
-    }
-
-    input[type="text"] { flex: 1; min-width: 190px; }
-    textarea { width: 100%; resize: vertical; }
-
-    /* Tabs de modo */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    /* Blocos de estudo */
-    .study-grid {
+    /* Recomendações e Profissões */
+    .rec-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
     }
 
-    @media (max-width: 640px) {
-      .study-grid { grid-template-columns: 1fr; }
-    }
-
-    .study-card {
+    .rec-card {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -285,30 +244,72 @@
       gap: 8px;
     }
 
-    .study-card h3 {
-      font-size: 0.94rem;
+    .rec-card.active-prof {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
       color: #e0f2fe;
+      font-weight: 700;
     }
 
-    .study-card ul {
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.87rem;
+    .custom-stack {
       display: grid;
-      gap: 4px;
-    }
-
-    .adaptive-banner {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.1));
+      gap: 8px;
+      background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 13px 14px;
-      display: grid;
-      gap: 6px;
+      padding: 12px;
     }
 
-    /* Cenas da simulação */
-    .scene-card {
+    .custom-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .custom-controls { grid-template-columns: 1fr; }
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    /* Conteúdo aprofundado */
+    .study-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 740px) {
+      .study-columns { grid-template-columns: 1fr; }
+    }
+
+    .study-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -317,60 +318,37 @@
       gap: 10px;
     }
 
-    .scene-card.locked { opacity: 0.5; }
-    .scene-card.done { border-color: rgba(34, 197, 94, 0.45); }
-
-    .scene-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--muted);
+    .study-box h3 {
+      font-size: 0.98rem;
+      color: #e0f2fe;
     }
 
-    .options-grid {
+    .study-box ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.89rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.11), rgba(168, 85, 247, 0.11));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .notice-box {
+      background: var(--panel-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
       display: grid;
       gap: 8px;
-    }
-
-    .opt-btn {
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .opt-btn.picked {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
-    }
-
-    .feedback-note {
-      font-size: 0.86rem;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
       color: var(--muted);
-    }
-
-    .good { border-color: rgba(34, 197, 94, 0.55); color: #bbf7d0; }
-    .warn { border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
-    .danger { border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
-
-    .verdict-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 640px) {
-      .verdict-row { grid-template-columns: 1fr; }
+      font-size: 0.9rem;
     }
   </style>
 </head>
@@ -378,107 +356,151 @@
   <div class="container">
     <header>
       <div>
-        <h1>Simulador de Profissões & Estudo Adaptativo (Beta)</h1>
-        <p>Experimente o conteúdo e a rotina real de uma profissão antes de investir meses nela — sem pressão e sem cara de prova.</p>
+        <h1>Mapa Nen, Profissões & Conteúdo de Estudo</h1>
+        <p>Cada etapa em sua aba — sem poluir a tela, com quiz de 12 perguntas e recomendação baseada no seu gráfico.</p>
       </div>
       <div class="badge-row">
         <span class="badge">70% Adolescentes · 30% Adultos</span>
-        <span class="badge">Perfil Neutro por Sessão</span>
+        <span class="badge">Perfil Neutro</span>
       </div>
     </header>
 
-    <div class="grid-main">
-      <!-- COLUNA ESQUERDA: HEXÁGONO NEN (RIASEC) -->
-      <aside class="card">
-        <div class="card-title">
-          <span>1. Seu Mapa Nen (RIASEC)</span>
-          <button class="btn" id="toggleQuizBtn" type="button">Ajustar Perfil</button>
-        </div>
-        <p class="sub">
-          Começa neutro. O eixo mais alto adapta como os conteúdos de estudo da profissão aparecem para você.
-        </p>
+    <nav class="nav-tabs" aria-label="Etapas do portal">
+      <button type="button" class="nav-tab active" data-tab="profile">1. Perfil & Hexágono</button>
+      <button type="button" class="nav-tab" data-tab="careers">2. Profissões</button>
+      <button type="button" class="nav-tab" data-tab="study">3. Estudo & Especialista</button>
+      <button type="button" class="nav-tab future" data-tab="sim">4. Simulado (Em Breve)</button>
+    </nav>
 
-        <div id="quizContainer" class="quiz-box" hidden></div>
+    <!-- ABA 1: PERFIL & HEXÁGONO -->
+    <section class="card" id="tab-profile">
+      <div class="card-title">
+        <span>Seu Hexágono de Afinidade (12 Perguntas · RIASEC)</span>
+        <button type="button" class="btn btn-primary" id="toggleQuizBtn">Abrir / Fechar Quiz (12)</button>
+      </div>
+      <p class="sub">
+        Responda às 12 perguntas para moldar seu hexágono. Depois de aplicar, o questionário recolhe para a tela ficar limpa.
+      </p>
 
-        <div class="hex-wrap">
-          <svg class="nen-hex" id="nenHex" viewBox="-155 -145 310 290" aria-label="Hexágono RIASEC"></svg>
-          <div class="info-box" id="axisDetail"></div>
-        </div>
-      </aside>
+      <div id="quizContainer" class="quiz-box" hidden></div>
 
-      <!-- COLUNA DIREITA: PROFISSÃO + SIMULAÇÃO DE CONTEÚDO + SIMULAÇÃO DO DIA A DIA -->
-      <main class="card">
-        <div class="card-title">
-          <span>2. Escolha ou Digite uma Profissão para Testar</span>
-        </div>
+      <div class="hex-layout">
+        <svg class="nen-hex" id="nenHex" viewBox="-155 -145 310 290" aria-label="Hexágono RIASEC"></svg>
+        <div class="info-box" id="axisDetail"></div>
+      </div>
+    </section>
 
-        <div class="chips" id="professionChips"></div>
+    <!-- ABA 2: PROFISSÕES RECOMENDADAS + CATÁLOGO + BUSCA LIVRE -->
+    <section class="card" id="tab-careers" hidden>
+      <div class="card-title">
+        <span>Profissões Recomendadas para o Seu Gráfico</span>
+      </div>
+      <p class="sub" id="recSubtitle"></p>
+      <div class="rec-grid" id="recommendedGrid"></div>
 
-        <div class="custom-row">
-          <input type="text" id="customProfInput" placeholder="Ou digite qualquer profissão (ex.: Engenheiro Biomédico, Roteirista...)" />
+      <div class="card-title" style="margin-top: 6px;">
+        <span>Todas as Profissões Disponíveis na Beta</span>
+      </div>
+      <div class="chips" id="allProfChips"></div>
+
+      <div class="custom-stack">
+        <strong style="font-size: 0.92rem;">Digitar outra profissão personalizada</strong>
+        <input type="text" id="customProfInput" placeholder="Ex.: Engenheiro Biomédico, Roteirista, Arquiteto, Cientista de Dados..." />
+        <div class="custom-controls">
           <select id="customAxisSelect" aria-label="Eixo principal da profissão">
-            <option value="I">Eixo I · Investigativo</option>
-            <option value="E">Eixo E · Empreendedor</option>
-            <option value="R">Eixo R · Realista</option>
-            <option value="S">Eixo S · Social</option>
-            <option value="A">Eixo A · Artístico</option>
-            <option value="C">Eixo C · Convencional</option>
+            <option value="I">Eixo I — Investigativo (Análise, Pesquisa, Tech)</option>
+            <option value="E">Eixo E — Empreendedor (Negócios, Produto, Liderança)</option>
+            <option value="R">Eixo R — Realista (Hardware, Engenharia, Prática Física)</option>
+            <option value="S">Eixo S — Social (Pessoas, Saúde, Educação, Psicologia)</option>
+            <option value="A">Eixo A — Artístico (Design, Arte, Narrativa, Mídia)</option>
+            <option value="C">Eixo C — Convencional (Finanças, Operações, Organização)</option>
           </select>
-          <button class="btn btn-primary" id="loadCustomProfBtn" type="button">Gerar Simulação</button>
+          <button type="button" class="btn btn-primary" id="loadCustomProfBtn">Gerar Trilha</button>
         </div>
+      </div>
+    </section>
 
-        <div class="tabs">
-          <button class="tab-btn active" id="tabDayBtn" type="button">Simulação do Dia a Dia (3 Cenas)</button>
-          <button class="tab-btn" id="tabContentBtn" type="button">Conteúdo da Profissão (Base → Especialista)</button>
-        </div>
+    <!-- ABA 3: CONTEÚDO APROFUNDADO (BASE + ESPECIALISTA) -->
+    <section class="card" id="tab-study" hidden></section>
 
-        <!-- MODO A: SIMULAÇÃO DO DIA A DIA -->
-        <section id="daySimSection" style="display: grid; gap: 12px;"></section>
-
-        <!-- MODO B: SIMULAÇÃO DOS CONTEÚDOS DE ESTUDO -->
-        <section id="contentSimSection" style="display: none; gap: 12px;"></section>
-      </main>
-    </div>
+    <!-- ABA 4: SIMULADO DE DIA A DIA (ADIADO PARA ETAPA COM CENAS VISUAIS) -->
+    <section class="card" id="tab-sim" hidden>
+      <div class="card-title">
+        <span>Simulado de Dia a Dia (Próxima Etapa)</span>
+      </div>
+      <div class="notice-box">
+        <strong style="color: var(--text);">Reservado para a fase de cenas visuais e história</strong>
+        <p>
+          Como você sugeriu, o simulador de dia a dia vai entrar mais para frente quando montarmos cenas de história mais elaboradas e com apoio visual/ilustrado — evitando colocar uma versão simples demais agora ou poluir as abas atuais.
+        </p>
+        <p>
+          Enquanto isso, use a aba <strong>2. Profissões</strong> para ver as recomendações do seu gráfico e a aba <strong>3. Estudo & Especialista</strong> para explorar o conteúdo completo da área escolhida.
+        </p>
+      </div>
+    </section>
   </div>
 
   <script>
+    const SCALE_LABELS = [
+      { val: 1, label: "Pouco" },
+      { val: 2, label: "Baixo" },
+      { val: 3, label: "Médio" },
+      { val: 4, label: "Alto" },
+      { val: 5, label: "Muito" }
+    ];
+
     const AXES = [
       {
         code: "I",
         name: "Investigativo",
-        studyStyle: "Comece entendendo o 'porquê' técnico, desmontando sistemas reais e testando hipóteses antes de decorar regras.",
-        desc: "Curiosidade analítica, investigação de causas e solução de problemas complexos."
+        desc: "Curiosidade por entender como as coisas funcionam por dentro, investigar causas e testar hipóteses.",
+        studyAdaptation: "Como você tem força em Investigativo (I), vale estudar começando pelos fundamentos, causas e experimentos práticos antes de apenas decorar resumos."
       },
       {
         code: "E",
         name: "Empreendedor",
-        studyStyle: "Estude aplicando cada conceito em um mini-projeto próprio ou resolvendo um problema real de mercado/pessoas.",
-        desc: "Iniciativa, visão estratégica, tomada de decisão e liderança de ideias."
+        desc: "Iniciativa para tirar ideias do papel, tomar decisões, liderar projetos e resolver problemas reais.",
+        studyAdaptation: "Como você tem força em Empreendedor (E), o estudo rende mais quando você conecta cada tema a um projeto, caso real ou decisão prática."
       },
       {
         code: "R",
         name: "Realista",
-        studyStyle: "Vá direto para ferramentas concretas, protótipos físicos/digitais e prática manual antes da teoria longa.",
-        desc: "Mão na massa, construção tangível, testes técnicos e resultados visíveis."
+        desc: "Afinidade com ferramentas concretas, protótipos, testes práticos e resultados palpáveis.",
+        studyAdaptation: "Como você tem força em Realista (R), priorize construir protótipos, testar ferramentas e resolver problemas práticos logo nos primeiros passos."
       },
       {
         code: "S",
         name: "Social",
-        studyStyle: "Aprenda por casos humanos reais, impacto na vida das pessoas e explicando o conteúdo em voz alta.",
-        desc: "Escuta ativa, ensino, desenvolvimento humano e colaboração."
+        desc: "Interesse em pessoas, comunicação, ensino, saúde, comportamento e impacto humano.",
+        studyAdaptation: "Como você tem força em Social (S), ajuda muito estudar por casos humanos reais, debates e explicando o conteúdo com as suas palavras."
       },
       {
         code: "A",
         name: "Artístico",
-        studyStyle: "Explore referências visuais, narrativas e criação autoral antes de entrar nas normas técnicas.",
-        desc: "Expressão criativa, design, estética e soluções fora do padrão."
+        desc: "Criatividade, expressão visual/narrativa, design, originalidade e exploração de novas formas.",
+        studyAdaptation: "Como você tem força em Artístico (A), comece explorando referências, padrões visuais ou narrativas antes de mergulhar nas regras rígidas."
       },
       {
         code: "C",
         name: "Convencional",
-        studyStyle: "Organize em checklists curtos, padrões claros e metas objetivas com início, meio e fim.",
-        desc: "Estrutura, controle, organização de processos e precisão."
+        desc: "Organização, estrutura, dados, processos claros, regras e consistência operacional.",
+        studyAdaptation: "Como você tem força em Convencional (C), estruturar tópicos em etapas claras, tabelas e checklists ajuda você a manter constância."
       }
+    ];
+
+    const QUIZ_12 = [
+      { id: "q1", axis: "I", text: "1. Gosto de investigar por que um sistema, fenômeno ou ideia funciona de determinado jeito." },
+      { id: "q2", axis: "I", text: "2. Sinto curiosidade em analisar dados, testes ou hipóteses até achar a causa real do problema." },
+      { id: "q3", axis: "E", text: "3. Gosto de assumir iniciativa, propor caminhos e transformar ideias em ação prática." },
+      { id: "q4", axis: "E", text: "4. Tenho interesse em estratégia, convencer pessoas ou estruturar projetos que gerem resultado." },
+      { id: "q5", axis: "R", text: "5. Prefiro mexer em ferramentas, protótipos, equipamentos ou testes concretos do que ficar só na teoria." },
+      { id: "q6", axis: "R", text: "6. Gosto de ver algo funcionando na prática, montado ou ajustado com minhas próprias mãos." },
+      { id: "q7", axis: "S", text: "7. Sinto facilidade ou interesse em ajudar pessoas, ouvir relatos e entender comportamentos." },
+      { id: "q8", axis: "S", text: "8. Gosto de ensinar, trocar ideias ou trabalhar em temas ligados a saúde, educação ou convivência." },
+      { id: "q9", axis: "A", text: "9. Gosto de criar, desenhar, escrever, compor ou pensar em soluções visuais e originais." },
+      { id: "q10", axis: "A", text: "10. Costumo notar estética, ritmo, narrativa ou formas diferentes de expressar uma mesma ideia." },
+      { id: "q11", axis: "C", text: "11. Gosto de organizar informações, criar padrões e ter clareza de regras, metas ou registros." },
+      { id: "q12", axis: "C", text: "12. Sinto segurança quando há processos bem definidos, conferência de detalhes e ordem." }
     ];
 
     const PROFESSIONS = [
@@ -486,308 +508,209 @@
         id: "dev-ia",
         name: "Desenvolvedor de Software & IA",
         axis: "I",
+        secondaryAxis: "R",
+        whyMatch: "Combina investigação técnica profunda (I) com construção prática de sistemas e modelos (R).",
         entryStudy: [
-          "Lógica de programação, estruturas de dados e algoritmos",
-          "Git, bancos de dados (SQL) e APIs web",
-          "Fundamentos de Python, estatística e consumo de modelos de IA"
+          "Lógica de programação, variáveis, condicionais, laços e funções",
+          "Estruturas de dados (arrays, listas, dicionários, árvores) e complexidade de algoritmos",
+          "Versionamento com Git/GitHub, linha de comando e fundamentos de redes/HTTP",
+          "Bancos de dados relacionais (SQL) e modelagem básica de tabelas",
+          "Fundamentos de Python, estatística descritiva, probabilidade e manipulação de dados",
+          "Primeiros projetos práticos: APIs simples, automações e consumo de modelos/APIs de IA"
         ],
         specialistStudy: [
-          "Arquitetura de sistemas distribuídos e escalabilidade",
-          "Machine Learning, fine-tuning, RAG e avaliação de modelos",
-          "Segurança, observabilidade e otimização de custo/latência"
-        ],
-        contentPreview: {
-          topic: "Como um dev decide entre regra fixa e IA no produto",
-          concept: "Nem todo problema precisa de IA pesada: quando a regra é previsível (ex.: validar CPF), código simples é mais rápido e barato; quando há ambiguidade (ex.: resumir relatos livres), um modelo de linguagem resolve melhor.",
-          checkQuestion: "Um sistema precisa calcular a média de 3 notas de alunos. O que faz mais sentido na prática?",
-          checkOptions: [
-            "Usar uma função matemática simples e determinística — rápido, exato e sem custo extra",
-            "Treinar uma rede neural profunda para adivinhar a média"
-          ],
-          checkExplain: "Na rotina real, saber escolher a ferramenta certa evita complicar o sistema à toa."
-        },
-        scene1: {
-          context: "Segunda-feira, 10h: usuários reclamam que a busca do aplicativo demora 8 segundos quando muita gente entra ao mesmo tempo.",
-          choices: [
-            {
-              label: "Medir onde está o gargalo (banco de dados ou API) antes de mexer no código",
-              outcome: "Boa leitura da rotina real: você descobre uma consulta sem índice no banco e reduz o tempo de 8s para 0,2s sem reescrever o app inteiro."
-            },
-            {
-              label: "Reescrever a interface visual inteira achando que o problema é o layout",
-              outcome: "Na prática, o visual fica bonito, mas o sistema continua travando porque o gargalo estava nos dados."
-            }
-          ]
-        },
-        scene2: "Escreva em 3 linhas a lógica de um filtro simples para recomendar um tema de estudo quando o usuário marca que está cansado.",
+          "Arquitetura de software, microsserviços, sistemas distribuídos e filas de mensagens",
+          "Machine Learning supervisionado/não supervisionado, validação cruzada e engenharia de features",
+          "Deep Learning, redes neurais, Transformers, embeddings, RAG e fine-tuning de LLMs",
+          "Avaliação de modelos (métricas, benchmarks, redução de alucinações e testes de regressão)",
+          "MLOps, deploy em nuvem, dockerização, observabilidade, latência e otimização de custos",
+          "Segurança de aplicações, privacidade de dados e governança técnica em produção"
+        ]
       },
       {
-        id: "psicologo",
+        id: "psicologo-neuro",
         name: "Psicólogo / Neuropsicólogo",
         axis: "S",
+        secondaryAxis: "I",
+        whyMatch: "Une acolhimento e escuta humana (S) com investigação rigorosa de processos cognitivos e emocionais (I).",
         entryStudy: [
-          "Psicologia do desenvolvimento, processos cognitivos e aprendizagem",
-          "Teorias clínicas (TCC, comportamental, humanista) e ética profissional",
-          "Escuta ativa, entrevista inicial e psicopatologia"
+          "História da psicologia, ética profissional, sigilo e fundamentos do atendimento humano",
+          "Desenvolvimento humano (infância, adolescência, vida adulta e envelhecimento)",
+          "Processos psicológicos básicos: atenção, memória, percepção, emoção, motivação e linguagem",
+          "Principais abordagens teóricas (Terapia Cognitivo-Comportamental, comportamental, humanista, sistêmica)",
+          "Psicopatologia introdutória, regulação emocional, estresse e saúde mental",
+          "Técnicas de entrevista inicial, escuta ativa, formulação de caso e registro ético"
         ],
         specialistStudy: [
-          "Avaliação neuropsicológica (atenção, memória, funções executivas)",
-          "Intervenções baseadas em evidências para neurodivergência",
-          "Supervisão clínica avançada e formulação de casos complexos"
-        ],
-        contentPreview: {
-          topic: "Diferença entre falta de vontade e sobrecarga executiva",
-          concept: "Na prática clínica, adiar uma tarefa nem sempre é preguiça: muitas vezes é excesso de estímulo, medo de errar ou falta de clareza sobre o primeiro passo.",
-          checkQuestion: "Ao ouvir alguém dizer 'eu começo 5 projetos e não termino nenhum', qual foco ajuda mais no início?",
-          checkOptions: [
-            "Investigar o que acontece no momento em que a pessoa trava e o que muda a energia dela",
-            "Dar um sermão dizendo que basta ter força de vontade"
-          ],
-          checkExplain: "Exato: o trabalho real envolve compreender padrões de comportamento sem julgamento."
-        },
-        scene1: {
-          context: "Sessão com um estudante do ensino médio: ele diz que se cobra tanto para escolher a carreira certa que acaba travando e não estuda nada.",
-          choices: [
-            {
-              label: "Explorar de onde vem essa cobrança e testar pequenos experimentos sem compromisso definitivo",
-              outcome: "Realista: reduz a paralisia por perfeccionismo e ajuda o estudante a observar o que realmente faz sentido para ele."
-            },
-            {
-              label: "Escolher você mesmo a profissão dele para acabar logo com a dúvida",
-              outcome: "Na prática profissional, decidir pelo outro tira a autonomia e aumenta a chance de frustração futura."
-            }
-          ]
-        },
-        scene2: "Formule 2 perguntas abertas que você faria para ajudar alguém a perceber se está fazendo algo por interesse genuíno ou por pressão externa."
+          "Neuroanatomia funcional e neuropsicologia clínica das funções executivas, atenção e memória",
+          "Avaliação neuropsicológica: aplicação, correção, interpretação psicométrica e laudos",
+          "Compreensão clínica de neurodivergências (como TDAH e TEA) e transtornos do humor/ansiedade",
+          "Intervenções terapêuticas avançadas e manejo de casos complexos ou comorbidades",
+          "Metodologia de pesquisa científica em psicologia e leitura crítica de evidências clínicas",
+          "Supervisão clínica contínua, atuação multidisciplinar e prevenção de burnout profissional"
+        ]
       },
       {
         id: "product-manager",
-        name: "Product Manager (Gestor de Produto)",
+        name: "Product Manager (Gestão de Produto)",
         axis: "E",
+        secondaryAxis: "C",
+        whyMatch: "Junta visão de negócio, prioridade e iniciativa (E) com organização de métricas e roadmap (C).",
         entryStudy: [
-          "Descoberta de problemas reais (interviews com usuários) e proposta de valor",
-          "Priorização enxuta (MVP), métricas de uso e experiência do usuário",
-          "Comunicação entre design, tecnologia e negócios"
+          "Papel de produto, discovery (entrevistas com usuários) e identificação de problemas reais",
+          "Proposta de valor, definição de público-alvo e escopo enxuto (MVP)",
+          "Métricas de produto (ativação, retenção, conversão, funil) e leitura de dados básicos",
+          "Noções de UX, prototipagem e colaboração com design e engenharia",
+          "Metodologias ágeis (Scrum/Kanban), priorização de backlog e escrita de requisitos claros",
+          "Comunicação executiva, alinhamento de expectativas e gestão de trade-offs"
         ],
         specialistStudy: [
-          "Estratégia de produto em escala, retenção e monetização",
-          "Experimentação contínua (testes A/B) e análise de coortes",
-          "Liderança de portfólio e visão de longo prazo"
-        ],
-        contentPreview: {
-          topic: "Cortar excesso para validar a ideia principal",
-          concept: "Um erro comum é construir 20 funções antes de saber se as pessoas usam a função principal. No dia a dia, PMs cortam escopo para testar rápido.",
-          checkQuestion: "Você tem 2 semanas para lançar a primeira versão de um portal de estudos. O que prioriza?",
-          checkOptions: [
-            "Apenas o fluxo principal funcionando bem para observar como testadores reais usam",
-            "Loja de avatares, ranking global e 15 configurações antes de qualquer teste"
-          ],
-          checkExplain: "Isso mesmo: validar o núcleo primeiro evita gastar energia no que ninguém pediu."
-        },
-        scene1: {
-          context: "Os primeiros 30 testadores entraram no seu site, mas metade saiu na primeira tela sem completar o teste.",
-          choices: [
-            {
-              label: "Conversar com 5 desses testadores e observar onde eles travaram ou ficaram confusos",
-              outcome: "Rotina real de produto: você descobre que o texto inicial estava longo demais e simplifica a entrada."
-            },
-            {
-              label: "Adicionar mais botões e avisos piscando na mesma tela",
-              outcome: "Na prática, aumentar o ruído visual piora a saída na primeira tela."
-            }
-          ]
-        },
-        scene2: "Escreva em 2 frases qual problema principal o seu produto resolve e como você saberia que um testador gostou."
+          "Estratégia de produto de longo prazo, posicionamento de mercado e vantagem competitiva",
+          "Growth loops, retenção avançada, análise de coortes, experimentos A/B e significância estatística",
+          "Modelos de monetização, precificação, unit economics e viabilidade financeira do produto",
+          "Gestão de múltiplos produtos/plataformas e governança de discovery contínuo",
+          "Liderança de influência sem autoridade formal e desenvolvimento de times de produto",
+          "Tomada de decisão sob incerteza, gestão de crises de produto e pivotagem baseada em evidências"
+        ]
       },
       {
         id: "ux-game-designer",
         name: "UX / Game Designer de Experiências",
         axis: "A",
+        secondaryAxis: "S",
+        whyMatch: "Combina criação estética e narrativa (A) com empatia e entendimento do comportamento do usuário (S).",
         entryStudy: [
-          "Arquitetura de informação, fluxos de tela e prototipagem (Figma)",
-          "Psicologia da atenção, feedback visual e mecânicas de engajamento saudável",
-          "Testes de usabilidade com pessoas reais"
+          "Fundamentos de design visual: tipografia, cores, contraste, espaçamento, hierarquia e grid",
+          "Arquitetura da informação, fluxos de navegação, wireframes e prototipagem no Figma",
+          "Mecânicas básicas de jogos/interação: regras, feedback, ritmo, dificuldade e recompensa",
+          "Pesquisa com usuários: roteiros de teste, observação de uso e identificação de atritos",
+          "Acessibilidade digital (contraste, leitura por tela, navegação por teclado) e usabilidade",
+          "Documentação de fluxos e entrega limpa de protótipos para desenvolvimento"
         ],
         specialistStudy: [
-          "Design Systems completos e acessibilidade avançada",
-          "Balanceamento de sistemas interativos e progressão sem exaustão",
-          "Direção de experiência e pesquisa qualitativa profunda"
-        ],
-        contentPreview: {
-          topic: "Engajamento saudável vs. manipulação",
-          concept: "Bom design guia o olhar e dá clareza do próximo passo sem precisar de alarmes ansiosos ou punições.",
-          checkQuestion: "Como mostrar progresso para alguém que desanima fácil com listas gigantes?",
-          checkOptions: [
-            "Mostrar uma etapa curta por vez e celebrar cada avanço concluído",
-            "Mostrar 45 tarefas pendentes em vermelho logo na abertura"
-          ],
-          checkExplain: "Perfeito: reduzir a carga visual mantém o foco e a curiosidade."
-        },
-        scene1: {
-          context: "Durante um teste de tela, usuários dizem que o visual está bonito, mas não sabem onde clicar primeiro.",
-          choices: [
-            {
-              label: "Criar hierarquia visual clara destacando apenas 1 ação principal na tela",
-              outcome: "Na prática, o tempo para começar cai pela metade porque o caminho fica óbvio."
-            },
-            {
-              label: "Escrever um manual de 3 parágrafos no topo explicando cada botão",
-              outcome: "Na vida real, quase ninguém lê manuais longos em interfaces digitais."
-            }
-          ]
-        },
-        scene2: "Descreva em 3 linhas como seria a tela ideal de abertura para deixar alguém curioso nos primeiros 10 segundos."
+          "Design Systems escaláveis: tokens, componentes reutilizáveis, variantes e documentação viva",
+          "Psicologia da atenção, carga cognitiva, curva de aprendizado e engajamento saudável",
+          "Economia de sistemas interativos, balanceamento avançado e progressão de longo prazo",
+          "Pesquisa qualitativa e quantitativa aprofundada, mapas de jornada e testes moderados/não moderados",
+          "Microinterações, motion design funcional e prototipagem de alta fidelidade/interativa",
+          "Estratégia de experiência ponta a ponta e alinhamento entre experiência do usuário e negócio"
+        ]
       },
       {
-        id: "eng-robotica",
+        id: "eng-mecatronica",
         name: "Engenheiro Mecatrônico / Automação",
         axis: "R",
+        secondaryAxis: "I",
+        whyMatch: "Une montagem e testes físicos concretos (R) com física, matemática e diagnóstico técnico (I).",
         entryStudy: [
-          "Física aplicada, cálculo, circuitos elétricos e eletrônica",
-          "Microcontroladores (ESP32/Arduino), sensores e atuadores",
-          "Modelagem 3D (CAD) e programação embarcada"
+          "Matemática aplicada (cálculo, álgebra, trigonometria) e física (cinemática, dinâmica, eletromagnetismo)",
+          "Circuitos elétricos em corrente contínua/alternada, lei de Ohm, resistores, capacitores e multímetro",
+          "Eletrônica digital, portas lógicas, sensores (temperatura, distância, luz) e atuadores (motores, servos)",
+          "Microcontroladores (Arduino/ESP32), leitura de sinais analógicos/digitais e programação embarcada",
+          "Desenho técnico, modelagem CAD 3D e noções de usinagem, impressão 3D e materiais",
+          "Montagem de protótipos em bancada e diagnóstico passo a passo de falhas físicas/elétricas"
         ],
         specialistStudy: [
-          "Robótica autônoma, controle avançado e visão computacional embarcada",
-          "Automação industrial, IoT e integração hardware-software",
-          "Confiabilidade, segurança operacional e prototipagem industrial"
-        ],
-        contentPreview: {
-          topic: "Por que o protótipo físico falha diferente do código",
-          concept: "No mundo físico existem ruído de sensor, folga mecânica e aquecimento. Testar cedo em bancada evita surpresas.",
-          checkQuestion: "Um sensor de distância oscila valores aleatórios durante o teste. Qual passo é mais realista?",
-          checkOptions: [
-            "Checar alimentação/aterramento e aplicar filtro de média nas leituras",
-            "Ignorar a oscilação e esperar que desapareça sozinha na montagem final"
-          ],
-          checkExplain: "Exato: diagnosticar hardware exige testar sinal real e estabilizar a leitura."
-        },
-        scene1: {
-          context: "Um braço mecânico de protótipo funciona bem sem peso, mas trava quando precisa levantar uma peça de 400g.",
-          choices: [
-            {
-              label: "Recalcular o torque necessário no eixo e testar redução mecânica ou motor adequado",
-              outcome: "Rotina real de engenharia: você ajusta a relação de torque e o movimento fica estável."
-            },
-            {
-              label: "Aumentar a voltagem acima do limite do motor para forçar o giro",
-              outcome: "Na prática, isso superaquece e queima o motor em poucos minutos."
-            }
-          ]
-        },
-        scene2: "Liste 3 componentes (sensores ou atuadores) que você usaria para automatizar uma estufa simples de plantas."
+          "Teoria de controle clássico e moderno (PID, espaço de estados, estabilidade e resposta em frequência)",
+          "Robótica móvel e manipuladores: cinemática direta/inversa, trajetórias e planejamento de movimento",
+          "Sistemas embarcados em tempo real (RTOS), barramentos industriais (CAN, Modbus, I2C, SPI)",
+          "Visão computacional aplicada à automação, fusão sensorial e filtragem de ruído (Kalman)",
+          "Automação industrial, CLPs/IHMs, segurança de máquinas (normas técnicas) e confiabilidade",
+          "Projeto de produto mecatrônico completo: gestão térmica, vibração, testes ambientais e escalonamento"
+        ]
       },
       {
         id: "analista-fin-ops",
         name: "Analista Financeiro & Operações",
         axis: "C",
+        secondaryAxis: "E",
+        whyMatch: "Une organização, números e processos (C) com visão prática de eficiência e resultado (E).",
         entryStudy: [
-          "Fluxo de caixa, DRE, custos fixos/variáveis e margem",
-          "Excel/Planilhas avançadas, indicadores (KPIs) e mapeamento de processos",
-          "Noções fiscais e organização documental"
+          "Contabilidade básica, plano de contas, regime de caixa vs. competência e demonstrativos (DRE/Balanço)",
+          "Fluxo de caixa diário/mensal, capital de giro, custos fixos/variáveis e margem de contribuição",
+          "Planilhas eletrônicas avançadas (fórmulas, tabelas dinâmicas, limpeza de dados) e dashboards básicos",
+          "Mapeamento de processos (passo a passo, gargalos, entradas e saídas) e rotinas operacionais",
+          "Indicadores de desempenho (KPIs), controle de estoque, prazos e rotinas administrativas/fiscais",
+          "Elaboração de relatórios objetivos para apoiar decisões do dia a dia"
         ],
         specialistStudy: [
-          "Planejamento financeiro estratégico (FP&A) e valuation",
-          "Otimização de processos (Lean) e automação de relatórios",
-          "Gestão de risco, auditoria e governança"
-        ],
-        contentPreview: {
-          topic: "Faturar bem não significa ter lucro",
-          concept: "No dia a dia financeiro, um projeto pode vender muito e ainda assim quebrar se o custo para entregar cada venda for maior que a margem.",
-          checkQuestion: "Uma loja vende R$ 10.000 no mês, mas gasta R$ 10.800 entre produtos, taxas e frete. O que está acontecendo?",
-          checkOptions: [
-            "Operação no prejuízo: precisa revisar custos, precificação ou frete antes de escalar",
-            "Está tudo ótimo porque o faturamento passou de R$ 10.000"
-          ],
-          checkExplain: "Exato: olhar margem e caixa evita crescer perdendo dinheiro."
-        },
-        scene1: {
-          context: "Você precisa organizar os gastos de um pequeno negócio que mistura contas pessoais com as da empresa.",
-          choices: [
-            {
-              label: "Separar contas imediatamente e criar 4 categorias simples de entrada e saída",
-              outcome: "Na prática, em uma semana já dá para ver exatamente quanto sobra ou falta."
-            },
-            {
-              label: "Criar uma planilha com 40 abas complexas que ninguém da equipe preenche",
-              outcome: "Na rotina real, excesso de burocracia faz o controle ser abandonado."
-            }
-          ]
-        },
-        scene2: "Organize em 3 linhas um controle simples para acompanhar quanto entra, quanto sai e quanto sobra em um projeto."
+          "Planejamento financeiro e análise (FP&A), orçamento matricial, projeções de cenários e valuation",
+          "Análise de investimentos, risco, estrutura de capital, tesouraria e governança financeira",
+          "Otimização operacional avançada (Lean, Six Sigma, teoria das restrições e redução de desperdícios)",
+          "Automação de rotinas analíticas, integração de dados e modelagem financeira robusta",
+          "Auditoria interna, controles internos, compliance, gestão de riscos e prevenção a fraudes",
+          "Aconselhamento estratégico à liderança para expansão sustentável e proteção de margem"
+        ]
       }
     ];
 
-    let scores = { I: 5, E: 5, R: 5, S: 5, A: 5, C: 5 };
-    let quizAnswers = { I: 3, E: 3, R: 3, S: 3, A: 3, C: 3 };
+    let quizAnswers = {};
+    QUIZ_12.forEach((q) => { quizAnswers[q.id] = 3; });
+
+    let scores = { I: 6, E: 6, R: 6, S: 6, A: 6, C: 6 };
     let selectedAxis = "I";
     let currentProf = PROFESSIONS[0];
-    let activeTab = "day";
+    let activeTab = "profile";
 
-    // Estado da simulação
-    let scene1Choice = null;
-    let scene1Done = false;
-    let scene2Done = false;
-    let verdict = null;
-    let contentCheckChoice = null;
-
-    function buildCustomProfession(title, axisCode) {
-      const axisObj = AXES.find((a) => a.code === axisCode) || AXES[0];
+    function buildCustomProf(name, axisCode) {
+      const axObj = AXES.find((a) => a.code === axisCode) || AXES[0];
       return {
         id: "custom-" + Date.now(),
-        name: title,
+        name,
         axis: axisCode,
+        secondaryAxis: "I",
+        whyMatch: `Trilha gerada com foco principal em ${axObj.name} (${axObj.code}) para você explorar a área por camadas.`,
         entryStudy: [
-          `Fundamentos teóricos e vocabulário essencial de ${title}`,
-          `Ferramentas básicas e práticas iniciais ligadas ao eixo ${axisObj.name} (${axisCode})`,
-          `Estudo de casos reais e primeiros projetos guiados na área`
+          `Panorama geral de ${name}: o que a área faz, quais problemas resolve e onde atua`,
+          `Vocabulário técnico, conceitos fundamentais e regras básicas de ${name}`,
+          `Ferramentas iniciais mais usadas por quem está começando em ${name}`,
+          `Leitura de exemplos reais, estudos de caso simples e erros comuns de iniciantes`,
+          `Exercícios práticos guiados para fixar os fundamentos sem depender de decoreba`,
+          `Primeiro mini-projeto ou portfólio inicial demonstrando domínio da base`
         ],
         specialistStudy: [
-          `Resolução de problemas complexos e tomada de decisão avançada em ${title}`,
-          `Domínio técnico profundo, metodologia própria e atualização contínua`,
-          `Atuação estratégica ou liderança de projetos na especialidade`
-        ],
-        contentPreview: {
-          topic: `Como pensar na prática dentro de ${title}`,
-          concept: `No dia a dia de ${title}, você combina ${axisObj.desc.toLowerCase()} com decisões práticas antes de buscar perfeição teórica.`,
-          checkQuestion: `Ao começar a estudar ${title} sem se frustrar lá na frente, o que funciona melhor?`,
-          checkOptions: [
-            "Testar problemas reais em pequena escala enquanto aprende a base",
-            "Estudar anos de teoria isolada sem nunca ver como a rotina funciona"
-          ],
-          checkExplain: "Exato: aproximar o estudo da prática revela cedo se você gosta da rotina da área."
-        },
-        scene1: {
-          context: `Situação típica em ${title}: surge um problema inesperado com prazo curto e informações incompletas.`,
-          choices: [
-            {
-              label: "Investigar os pontos críticos primeiro, testar uma solução enxuta e validar o resultado",
-              outcome: `Na rotina real de ${title}, agir com critério e validação curta evita retrabalho grande.`
-            },
-            {
-              label: "Tentar resolver tudo no impulso sem checar o impacto da decisão",
-              outcome: "Na prática, pular o diagnóstico costuma gerar erros difíceis de corrigir depois."
-            }
-          ]
-        },
-        scene2: `Descreva em 3 linhas como você resolveria um desafio inicial típico de ${title} e anote se esse tipo de raciocínio te atraiu.`
+          `Resolução de problemas complexos, ambíguos e de alto impacto em ${name}`,
+          `Aprofundamento teórico avançado e domínio das nuances que diferenciam seniores/especialistas`,
+          `Metodologias próprias de diagnóstico, otimização, qualidade e tomada de decisão`,
+          `Análise de cenários críticos, prevenção de falhas e gestão de riscos da especialidade`,
+          `Atualização contínua com pesquisas, padrões da indústria e novas ferramentas da área`,
+          `Mentoria, liderança técnica ou criação de soluções/projetos autorais de referência`
+        ]
       };
     }
 
-    function getDominantAxis() {
-      let best = AXES[0];
-      AXES.forEach((ax) => {
-        if (scores[ax.code] > scores[best.code]) best = ax;
+    function computeScoresFromQuiz() {
+      const sums = { I: 0, E: 0, R: 0, S: 0, A: 0, C: 0 };
+      QUIZ_12.forEach((q) => {
+        sums[q.axis] += Number(quizAnswers[q.id] || 3);
       });
-      return best;
+      // Cada eixo tem 2 perguntas de 1 a 5 (soma de 2 a 10). Convertendo para escala 1 a 10:
+      AXES.forEach((ax) => {
+        scores[ax.code] = sums[ax.code];
+      });
     }
 
-    function resetSimState() {
-      scene1Choice = null;
-      scene1Done = false;
-      scene2Done = false;
-      verdict = null;
-      contentCheckChoice = null;
+    function getRankedAxes() {
+      return [...AXES].sort((a, b) => scores[b.code] - scores[a.code]);
+    }
+
+    function getRecommendedProfessions() {
+      const ranked = getRankedAxes();
+      const top1 = ranked[0].code;
+      const top2 = ranked[1].code;
+
+      return [...PROFESSIONS]
+        .map((p) => {
+          let fitScore = 0;
+          if (p.axis === top1) fitScore += 20;
+          if (p.axis === top2) fitScore += 12;
+          if (p.secondaryAxis === top1) fitScore += 8;
+          if (p.secondaryAxis === top2) fitScore += 5;
+          fitScore += scores[p.axis];
+          return { ...p, fitScore };
+        })
+        .sort((a, b) => b.fitScore - a.fitScore)
+        .slice(0, 3);
     }
 
     function polarToCartesian(angleDeg, radius) {
@@ -797,44 +720,45 @@
 
     function renderHexagon() {
       const svg = document.getElementById("nenHex");
-      const maxR = 102;
+      const maxR = 100;
       let html = "";
 
-      [0.2, 0.4, 0.6, 0.8, 1].forEach((factor) => {
-        const pts = AXES.map((_, idx) => {
-          const p = polarToCartesian(idx * 60, maxR * factor);
+      [0.2, 0.4, 0.6, 0.8, 1].forEach((f) => {
+        const pts = AXES.map((_, i) => {
+          const p = polarToCartesian(i * 60, maxR * f);
           return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
         }).join(" ");
         html += `<polygon points="${pts}" fill="none" stroke="#27344a" stroke-width="1" />`;
       });
 
-      AXES.forEach((ax, idx) => {
-        const angle = idx * 60;
-        const outer = polarToCartesian(angle, maxR);
-        const labelPos = polarToCartesian(angle, maxR + 24);
+      AXES.forEach((ax, i) => {
+        const ang = i * 60;
+        const outer = polarToCartesian(ang, maxR);
+        const pos = polarToCartesian(ang, maxR + 24);
         const val = scores[ax.code];
+        const isSel = selectedAxis === ax.code;
 
         html += `<line x1="0" y1="0" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="#27344a" stroke-width="1" />`;
         html += `
           <g class="axis-hit" data-axis="${ax.code}">
-            <circle cx="${labelPos.x.toFixed(1)}" cy="${labelPos.y.toFixed(1)}" r="18" fill="${selectedAxis === ax.code ? "rgba(56,189,248,0.22)" : "#131a26"}" stroke="${selectedAxis === ax.code ? "#38bdf8" : "#334155"}" stroke-width="1.5" />
-            <text x="${labelPos.x.toFixed(1)}" y="${(labelPos.y - 1).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#eef3fb" font-size="12" font-weight="700">${ax.code}</text>
-            <text x="${labelPos.x.toFixed(1)}" y="${(labelPos.y + 11).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#9fb0c9" font-size="9">${val}/10</text>
+            <circle cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="18" fill="${isSel ? "rgba(56,189,248,0.24)" : "#131a26"}" stroke="${isSel ? "#38bdf8" : "#334155"}" stroke-width="1.5" />
+            <text x="${pos.x.toFixed(1)}" y="${(pos.y - 1).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#eef3fb" font-size="12" font-weight="700">${ax.code}</text>
+            <text x="${pos.x.toFixed(1)}" y="${(pos.y + 11).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#9fb0c9" font-size="9">${val}/10</text>
           </g>
         `;
       });
 
-      const userPts = AXES.map((ax, idx) => {
+      const polyPts = AXES.map((ax, i) => {
         const r = maxR * (scores[ax.code] / 10);
-        const p = polarToCartesian(idx * 60, r);
+        const p = polarToCartesian(i * 60, r);
         return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
       }).join(" ");
 
-      html += `<polygon points="${userPts}" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="2.5" />`;
+      html += `<polygon points="${polyPts}" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" stroke-width="2.5" />`;
 
-      AXES.forEach((ax, idx) => {
+      AXES.forEach((ax, i) => {
         const r = maxR * (scores[ax.code] / 10);
-        const p = polarToCartesian(idx * 60, r);
+        const p = polarToCartesian(i * 60, r);
         html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#a855f7" stroke="#eef3fb" stroke-width="1.2" />`;
       });
 
@@ -851,254 +775,180 @@
 
     function renderAxisDetail() {
       const ax = AXES.find((a) => a.code === selectedAxis) || AXES[0];
-      const dom = getDominantAxis();
+      const ranked = getRankedAxes();
+      const topTwo = `${ranked[0].name} (${ranked[0].code}) e ${ranked[1].name} (${ranked[1].code})`;
+
       document.getElementById("axisDetail").innerHTML = `
-        <strong>${ax.code} — ${ax.name} (${scores[ax.code]}/10)</strong>
-        <p style="margin-top:4px;">${ax.desc}</p>
-        <p class="sub" style="margin-top:6px;">Como o estudo se adapta ao seu eixo mais alto (${dom.code}): ${dom.studyStyle}</p>
+        <strong>Eixo selecionado: ${ax.code} — ${ax.name} (${scores[ax.code]}/10)</strong>
+        <p>${ax.desc}</p>
+        <p class="sub">${ax.studyAdaptation}</p>
+        <p class="sub"><strong>Destaques atuais do seu gráfico:</strong> ${topTwo}</p>
+        <div style="padding-top: 4px;">
+          <button type="button" class="btn btn-primary" id="goToCareersFromHex">Ver Profissões para o Meu Gráfico →</button>
+        </div>
       `;
+
+      document.getElementById("goToCareersFromHex").addEventListener("click", () => {
+        switchTab("careers");
+      });
     }
 
-    function renderQuiz() {
-      const container = document.getElementById("quizContainer");
-      container.innerHTML = `
-        <strong style="font-size:0.88rem;">Afinidade atual (1 = pouco, 5 = muito)</strong>
-        ${AXES.map((ax) => `
-          <div style="display:grid; gap:5px;">
-            <span style="font-size:0.83rem;"><strong>${ax.name} (${ax.code}):</strong> ${ax.desc}</span>
-            <div class="scale-row">
-              ${[1, 2, 3, 4, 5].map((n) => `
-                <button type="button" class="scale-btn ${quizAnswers[ax.code] === n ? "active" : ""}" data-qaxis="${ax.code}" data-qval="${n}">${n}</button>
+    function renderQuiz12() {
+      const box = document.getElementById("quizContainer");
+      box.innerHTML = `
+        <strong style="font-size:0.95rem;">Questionário de 12 Itens — Selecione de 1 a 5 em cada pergunta</strong>
+        ${QUIZ_12.map((q) => `
+          <div class="q-item">
+            <div class="q-text">${q.text}</div>
+            <div class="scale-grid">
+              ${SCALE_LABELS.map((s) => `
+                <button type="button" class="scale-btn ${Number(quizAnswers[q.id]) === s.val ? "active" : ""}" data-qid="${q.id}" data-qval="${s.val}">
+                  <span class="num">${s.val}</span>
+                  <span>${s.label}</span>
+                </button>
               `).join("")}
             </div>
           </div>
         `).join("")}
-        <button type="button" class="btn btn-primary" id="applyQuizBtn">Atualizar Mapa e Estudo</button>
+        <button type="button" class="btn btn-primary" id="saveQuizBtn">Salvar Perfil, Recolher Quiz e Atualizar Recomendações</button>
       `;
 
-      container.querySelectorAll(".scale-btn").forEach((btn) => {
+      box.querySelectorAll(".scale-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          quizAnswers[btn.getAttribute("data-qaxis")] = Number(btn.getAttribute("data-qval"));
-          renderQuiz();
+          const qid = btn.getAttribute("data-qid");
+          const qval = Number(btn.getAttribute("data-qval"));
+          quizAnswers[qid] = qval;
+          renderQuiz12();
         });
       });
 
-      document.getElementById("applyQuizBtn").addEventListener("click", () => {
-        AXES.forEach((ax) => { scores[ax.code] = quizAnswers[ax.code] * 2; });
-        selectedAxis = getDominantAxis().code;
+      document.getElementById("saveQuizBtn").addEventListener("click", () => {
+        computeScoresFromQuiz();
+        const ranked = getRankedAxes();
+        selectedAxis = ranked[0].code;
+        currentProf = getRecommendedProfessions()[0] || PROFESSIONS[0];
+        box.hidden = true;
         renderHexagon();
         renderAxisDetail();
-        renderContentSection();
-        container.hidden = true;
+        renderCareersTab();
+        renderStudyTab();
       });
     }
 
-    function renderProfessionChips() {
-      const wrap = document.getElementById("professionChips");
-      wrap.innerHTML = PROFESSIONS.map((p) => `
-        <button type="button" class="chip ${currentProf.id === p.id ? "selected" : ""}" data-prof="${p.id}">
+    function renderCareersTab() {
+      const ranked = getRankedAxes();
+      const recs = getRecommendedProfessions();
+
+      document.getElementById("recSubtitle").textContent =
+        `Com base no seu gráfico atual (destaques em ${ranked[0].name} [${ranked[0].code}] e ${ranked[1].name} [${ranked[1].code}]), estas áreas têm maior aderência para você testar:`;
+
+      document.getElementById("recommendedGrid").innerHTML = recs.map((p, idx) => `
+        <div class="rec-card ${currentProf.id === p.id ? "active-prof" : ""}">
+          <span class="badge" style="width:fit-content;">#${idx + 1} Compatível · Eixo ${p.axis}</span>
+          <strong style="font-size:0.98rem;">${p.name}</strong>
+          <p class="sub">${p.whyMatch}</p>
+          <button type="button" class="btn ${currentProf.id === p.id ? "btn-primary" : ""}" data-select-prof="${p.id}">
+            ${currentProf.id === p.id ? "Selecionada · Ver Conteúdo" : "Abrir Trilha Completa"}
+          </button>
+        </div>
+      `).join("");
+
+      document.getElementById("allProfChips").innerHTML = PROFESSIONS.map((p) => `
+        <button type="button" class="chip ${currentProf.id === p.id ? "selected" : ""}" data-select-prof="${p.id}">
           [${p.axis}] ${p.name}
         </button>
       `).join("");
 
-      wrap.querySelectorAll(".chip").forEach((btn) => {
+      document.querySelectorAll("[data-select-prof]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const found = PROFESSIONS.find((p) => p.id === btn.getAttribute("data-prof"));
+          const id = btn.getAttribute("data-select-prof");
+          const found = PROFESSIONS.find((item) => item.id === id);
           if (found) {
             currentProf = found;
-            resetSimState();
-            renderProfessionChips();
-            renderDaySection();
-            renderContentSection();
+            renderCareersTab();
+            renderStudyTab();
+            switchTab("study");
           }
         });
       });
     }
 
-    function renderDaySection() {
-      const wrap = document.getElementById("daySimSection");
-      const s1 = currentProf.scene1;
-      const scene2Locked = !scene1Done;
-      const scene3Locked = !scene2Done;
+    function renderStudyTab() {
+      const ranked = getRankedAxes();
+      const userTop = ranked[0];
+      const profAxisObj = AXES.find((a) => a.code === currentProf.axis) || AXES[0];
+      const hasGap = currentProf.axis !== userTop.code;
 
-      wrap.innerHTML = `
-        <div class="adaptive-banner">
-          <span class="badge" style="width:fit-content;">Simulador de Rotina Real · Eixo ${currentProf.axis}</span>
-          <strong>${currentProf.name}</strong>
-          <p class="sub">Vivencie 3 cenas curtas da rotina dessa profissão para sentir se ela combina com você antes de investir anos de estudo.</p>
-        </div>
-
-        <!-- CENA 1 -->
-        <div class="scene-card ${scene1Done ? "done" : ""}">
-          <div class="scene-top">
-            <strong>Cena 1 · Um problema real da profissão chegou</strong>
-            <span>${scene1Done ? "Vivenciada" : "Aberta"}</span>
+      document.getElementById("tab-study").innerHTML = `
+        <div class="banner">
+          <div class="card-title">
+            <span>${currentProf.name}</span>
+            <span class="badge">Eixo da Área: ${profAxisObj.name} (${profAxisObj.code})</span>
           </div>
-          <p style="font-size:0.9rem;">${s1.context}</p>
-          <div class="options-grid">
-            ${s1.choices.map((c, idx) => `
-              <button type="button" class="opt-btn ${scene1Choice === idx ? "picked" : ""}" data-s1="${idx}">${c.label}</button>
-            `).join("")}
-          </div>
-          ${scene1Choice !== null ? `
-            <div class="feedback-note ${scene1Choice === 0 ? "good" : "warn"}">
-              <strong>O que acontece na prática:</strong> ${s1.choices[scene1Choice].outcome}
-            </div>
+          <p class="sub">
+            <strong>Seu eixo mais alto no gráfico:</strong> ${userTop.name} (${userTop.code}) — ${userTop.studyAdaptation}
+          </p>
+          ${hasGap ? `
+            <p class="sub">
+              <strong>Ajuste de ponte (${userTop.code} → ${profAxisObj.code}):</strong> como essa profissão puxa o eixo <strong>${profAxisObj.name} (${profAxisObj.code})</strong>, use seu lado <strong>${userTop.name} (${userTop.code})</strong> como porta de entrada para não travar nos tópicos mais formais ou estruturados da área.
+            </p>
           ` : ""}
-          <button type="button" class="btn btn-primary" id="btnScene1Done" ${scene1Choice === null ? "disabled" : ""}>
-            ${scene1Done ? "Cena 1 concluída · Mão na massa liberada" : "Avançar para a prática da profissão"}
-          </button>
         </div>
 
-        <!-- CENA 2 -->
-        <div class="scene-card ${scene2Locked ? "locked" : ""} ${scene2Done ? "done" : ""}">
-          <div class="scene-top">
-            <strong>Cena 2 · Mão na massa (5–10 min)</strong>
-            <span>${scene2Locked ? "Bloqueada" : scene2Done ? "Feita" : "Liberada"}</span>
-          </div>
-          <p style="font-size:0.9rem;">${currentProf.scene2}</p>
-          <textarea rows="3" placeholder="Escreva aqui sua resposta prática como se estivesse atuando na área..." ${scene2Locked ? "disabled" : ""}></textarea>
-          <button type="button" class="btn btn-primary" id="btnScene2Done" ${scene2Locked ? "disabled" : ""}>
-            ${scene2Done ? "Prática concluída · Veredito liberado" : "Concluir prática e avaliar minha energia"}
-          </button>
-        </div>
-
-        <!-- CENA 3 -->
-        <div class="scene-card ${scene3Locked ? "locked" : ""} ${verdict ? "done" : ""}">
-          <div class="scene-top">
-            <strong>Cena 3 · Filtro anti-frustração (Interesse real vs. Pressão)</strong>
-            <span>${scene3Locked ? "Bloqueada" : verdict ? "Registrado" : "Liberada"}</span>
-          </div>
-          <p style="font-size:0.9rem;">Depois de sentir o tipo de problema e a prática dessa profissão, qual foi a sua sensação?</p>
-          <div class="verdict-row">
-            <button type="button" class="btn ${verdict === "yes" ? "btn-primary" : ""}" data-verdict="yes" ${scene3Locked ? "disabled" : ""}>Curti esse desafio</button>
-            <button type="button" class="btn ${verdict === "half" ? "btn-primary" : ""}" data-verdict="half" ${scene3Locked ? "disabled" : ""}>Curti só uma parte</button>
-            <button type="button" class="btn ${verdict === "no" ? "btn-primary" : ""}" data-verdict="no" ${scene3Locked ? "disabled" : ""}>Não é pra mim</button>
-          </div>
-          <div id="verdictFeedback"></div>
-        </div>
-      `;
-
-      wrap.querySelectorAll("[data-s1]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          scene1Choice = Number(btn.getAttribute("data-s1"));
-          renderDaySection();
-        });
-      });
-
-      const b1 = document.getElementById("btnScene1Done");
-      if (b1) b1.addEventListener("click", () => { scene1Done = true; renderDaySection(); });
-
-      const b2 = document.getElementById("btnScene2Done");
-      if (b2) b2.addEventListener("click", () => { scene2Done = true; renderDaySection(); });
-
-      wrap.querySelectorAll("[data-verdict]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          verdict = btn.getAttribute("data-verdict");
-          const fb = document.getElementById("verdictFeedback");
-          if (verdict === "yes") {
-            fb.innerHTML = `<div class="feedback-note good"><strong>Ótimo sinal:</strong> você sentiu curiosidade genuína na prática. Clique na aba <em>Conteúdo da Profissão</em> acima para ver o roteiro de estudo adaptado ao seu perfil.</div>`;
-          } else if (verdict === "half") {
-            fb.innerHTML = `<div class="feedback-note warn"><strong>Sinal valioso:</strong> gostar de apenas uma parte indica que você pode combinar essa área com outra paixão no futuro, sem se prender ao modelo tradicional.</div>`;
-          } else {
-            fb.innerHTML = `<div class="feedback-note danger"><strong>Frustração evitada com sucesso:</strong> descobrir em 10 minutos que a rotina não combina com você economiza meses de estudo forçado. Escolha outra profissão acima e teste!</div>`;
-          }
-        });
-      });
-    }
-
-    function renderContentSection() {
-      const wrap = document.getElementById("contentSimSection");
-      const dom = getDominantAxis();
-      const cp = currentProf.contentPreview;
-
-      wrap.innerHTML = `
-        <div class="adaptive-banner">
-          <span class="badge" style="width:fit-content;">Organizado pelo seu eixo dominante: ${dom.name} (${dom.code})</span>
-          <strong>Trilha de Estudo: ${currentProf.name}</strong>
-          <p class="sub"><strong>Como estudar do seu jeito:</strong> ${dom.studyStyle}</p>
-        </div>
-
-        <div class="study-grid">
-          <div class="study-card">
-            <h3>1. Base para Entrar na Área</h3>
+        <div class="study-columns">
+          <div class="study-box">
+            <h3>Base para Entrar na Área (${currentProf.entryStudy.length} blocos)</h3>
             <ul>
               ${currentProf.entryStudy.map((item) => `<li>${item}</li>`).join("")}
             </ul>
           </div>
-          <div class="study-card">
-            <h3>2. Caminho de Especialista</h3>
+          <div class="study-box">
+            <h3>Caminho para Ser Especialista (${currentProf.specialistStudy.length} blocos)</h3>
             <ul>
               ${currentProf.specialistStudy.map((item) => `<li>${item}</li>`).join("")}
             </ul>
           </div>
         </div>
-
-        <div class="scene-card">
-          <div class="scene-top">
-            <strong>Simulação de Conteúdo Real (Sem cronômetro ou nota)</strong>
-            <span>Amostra interativa</span>
-          </div>
-          <strong style="font-size:0.93rem;">${cp.topic}</strong>
-          <p style="font-size:0.89rem; color: var(--muted);">${cp.concept}</p>
-          <p style="font-size:0.9rem; margin-top:4px;">${cp.checkQuestion}</p>
-          <div class="options-grid">
-            ${cp.checkOptions.map((opt, idx) => `
-              <button type="button" class="opt-btn ${contentCheckChoice === idx ? "picked" : ""}" data-ccheck="${idx}">${opt}</button>
-            `).join("")}
-          </div>
-          ${contentCheckChoice !== null ? `
-            <div class="feedback-note ${contentCheckChoice === 0 ? "good" : "warn"}">${cp.checkExplain}</div>
-          ` : ""}
-        </div>
       `;
+    }
 
-      wrap.querySelectorAll("[data-ccheck]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          contentCheckChoice = Number(btn.getAttribute("data-ccheck"));
-          renderContentSection();
-        });
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+      ["profile", "careers", "study", "sim"].forEach((name) => {
+        document.getElementById(`tab-${name}`).hidden = name !== tabName;
       });
     }
+
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchTab(btn.getAttribute("data-tab"));
+      });
+    });
 
     document.getElementById("toggleQuizBtn").addEventListener("click", () => {
       const q = document.getElementById("quizContainer");
       q.hidden = !q.hidden;
-      if (!q.hidden) renderQuiz();
+      if (!q.hidden) renderQuiz12();
     });
 
     document.getElementById("loadCustomProfBtn").addEventListener("click", () => {
-      const title = document.getElementById("customProfInput").value.trim();
-      const axis = document.getElementById("customAxisSelect").value;
-      if (!title) return;
-      currentProf = buildCustomProfession(title, axis);
-      resetSimState();
-      renderProfessionChips();
-      renderDaySection();
-      renderContentSection();
+      const name = document.getElementById("customProfInput").value.trim();
+      const axisCode = document.getElementById("customAxisSelect").value;
+      if (!name) return;
+      currentProf = buildCustomProf(name, axisCode);
+      renderCareersTab();
+      renderStudyTab();
+      switchTab("study");
     });
 
-    document.getElementById("tabDayBtn").addEventListener("click", () => {
-      activeTab = "day";
-      document.getElementById("tabDayBtn").classList.add("active");
-      document.getElementById("tabContentBtn").classList.remove("active");
-      document.getElementById("daySimSection").style.display = "grid";
-      document.getElementById("contentSimSection").style.display = "none";
-    });
-
-    document.getElementById("tabContentBtn").addEventListener("click", () => {
-      activeTab = "content";
-      document.getElementById("tabContentBtn").classList.add("active");
-      document.getElementById("tabDayBtn").classList.remove("active");
-      document.getElementById("contentSimSection").style.display = "grid";
-      document.getElementById("daySimSection").style.display = "none";
-    });
-
+    computeScoresFromQuiz();
     renderHexagon();
     renderAxisDetail();
-    renderProfessionChips();
-    renderDaySection();
-    renderContentSection();
+    renderCareersTab();
+    renderStudyTab();
   </script>
 </body>
 </html>
