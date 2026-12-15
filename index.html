@@ -1,236 +1,931 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Alquimista de Habilidades • Painel 11–18</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script>
-tailwind.config = {
-darkMode: 'class',
-theme: {
-extend: {
-fontFamily: { sans: ['Inter', 'sans-serif'] },
-colors: {
-voidBg: '#0B0D17',
-cardGlass: 'rgba(18, 21, 38, 0.78)',
-neonPink: '#E024A2',
-neonCyan: '#00F0FF',
-neonGreen: '#39FF14'
-},
-boxShadow: {
-cyanGlow: '0 0 18px rgba(0, 240, 255, 0.28)',
-pinkGlow: '0 0 18px rgba(224, 36, 162, 0.30)',
-greenGlow: '0 0 16px rgba(57, 255, 20, 0.28)'
-}
-}
-}
-}
-</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projeto TDAH | Organize. Foque. Evolua.</title>
+
+    <meta name="description"
+        content="Projeto TDAH: uma plataforma gamificada para organização, foco, produtividade e desenvolvimento de habilidades.">
+
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-voidBg text-slate-100 min-h-screen antialiased selection:bg-neonPink/30 selection:text-white">
-<div class="max-w-6xl mx-auto px-4 py-6 space-y-8">
 
-<!-- TOPO RPG + PERFIL ADAPTATIVO -->
-<header class="rounded-2xl border border-neonCyan/25 bg-cardGlass backdrop-blur-md p-5 shadow-cyanGlow">
-<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-<div>
-<span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-neonPink/15 text-neonPink border border-neonPink/40">
-11–18 anos • Perfil: Combinado • Suporte Nível 2
-</span>
-<h1 class="text-2xl md:text-3xl font-extrabold mt-2 tracking-tight">
-Nível 14 — <span class="text-neonCyan">Alquimista de Ideias</span>
-</h1>
-<p class="text-sm text-slate-300 mt-1">
-Conclua a fase ativa para destravar o próximo nó. Sem punição por pausa — sua streak protege seu ritmo.
-</p>
-</div>
+<body>
 
-<div class="flex items-center gap-3">
-<div class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-neonGreen/40 shadow-greenGlow text-center">
-<div class="text-xs text-slate-400">Streak Protegida</div>
-<div class="text-lg font-extrabold text-neonGreen">9 dias</div>
-</div>
-<button
-id="btn-parking"
-class="px-4 py-2.5 rounded-xl bg-neonPink/20 hover:bg-neonPink/30 border border-neonPink text-white font-semibold text-sm shadow-pinkGlow transition">
-+ Ideia Rápida
-</button>
-</div>
-</div>
+    <!-- =========================
+         HEADER
+    ========================== -->
 
-<!-- Barra de XP -->
-<div class="mt-5">
-<div class="flex justify-between text-xs font-semibold mb-1.5">
-<span class="text-neonCyan">XP: 2.840 / 3.200</span>
-<span class="text-neonGreen">360 XP para o Nível 15</span>
-</div>
-<div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden border border-white/10">
-<div class="h-full w-[88%] bg-gradient-to-r from-neonCyan via-neonPink to-neonGreen rounded-full"></div>
-</div>
-</div>
-</header>
+    <header class="header">
+        <div class="container nav">
 
-<!-- GRADE PRINCIPAL: SKILL TREE COM TRAVA NEON + SIMULADOR DE COMBOS -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <a href="#inicio" class="logo">
+                <span class="logo-icon">✓</span>
+                <span>Projeto<span>TDAH</span></span>
+            </a>
 
-<!-- SKILL TREE SEQUENCIAL (7 COLUNAS) -->
-<section class="lg:col-span-7 rounded-2xl border border-white/10 bg-cardGlass backdrop-blur-md p-6 space-y-4">
-<div class="flex items-center justify-between">
-<h2 class="text-lg font-bold flex items-center gap-2">
-<span class="w-2.5 h-2.5 rounded-full bg-neonCyan shadow-cyanGlow"></span>
-Árvore de Habilidades (Trava Sequencial)
-</h2>
-<span class="text-xs text-slate-400">Sprint sugerido: 12 min</span>
-</div>
+            <nav class="menu">
+                <a href="#inicio">Início</a>
+                <a href="#funcionalidades">Funcionalidades</a>
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#planos">Planos</a>
+            </nav>
 
-<div id="skill-tree" class="space-y-3"></div>
-</section>
+            <a href="#planos" class="btn btn-header">
+                Começar agora
+            </a>
 
-<!-- SIMULADOR DE COMBOS DE PAIXÕES (5 COLUNAS) -->
-<section class="lg:col-span-5 rounded-2xl border border-neonPink/30 bg-cardGlass backdrop-blur-md p-6 shadow-pinkGlow flex flex-col justify-between space-y-5">
-<div class="space-y-4">
-<div>
-<span class="text-xs font-bold uppercase tracking-wider text-neonPink">Multipotencialidade</span>
-<h2 class="text-lg font-bold mt-1">Simulador de Combos de Paixões</h2>
-<p class="text-xs text-slate-300 mt-1">
-Escolha até 3 áreas que você ama e clique em <strong>Fundir Paixões</strong> para gerar rotas híbridas reais.
-</p>
-</div>
+        </div>
+    </header>
 
-<div id="passion-tags" class="flex flex-wrap gap-2">
-<!-- Preenchido via JS -->
-</div>
 
-<button
-id="btn-fuse"
-class="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-neonPink to-neonCyan text-slate-950 hover:opacity-95 transition cursor-pointer">
-⚡ Fundir Paixões
-</button>
+    <!-- =========================
+         HERO
+    ========================== -->
 
-<div id="fusion-result" class="rounded-xl bg-slate-950/80 border border-neonCyan/30 p-4 space-y-2">
-<p class="text-xs text-slate-400">Selecione 2 ou 3 áreas e clique em <strong>Fundir Paixões</strong>.</p>
-</div>
-</div>
-</section>
-</div>
-</div>
+    <main>
 
-<script>
-// 1. Dados das Missões com Trava Sequencial
-const missions = [
-{ id: 1, title: 'Fase 1: Quebrar o monstro em passos de 8 min', xp: 120, status: 'completed', tag: 'Iniciação' },
-{ id: 2, title: 'Fase 2: Protótipo jogável em 1 sprint de 12 min', xp: 180, status: 'active', tag: 'Foco Ativo' },
-{ id: 3, title: 'Fase 3: Publicar versão 0.1 e testar', xp: 250, status: 'locked', tag: 'Bloqueada' },
-{ id: 4, title: 'Fase 4: Combinar com outra área de interesse', xp: 320, status: 'locked', tag: 'Bloqueada' }
- ];
+        <section class="hero" id="inicio">
 
-function renderMissions() {
-const container = document.getElementById('skill-tree');
-container.innerHTML = missions.map((m, idx) => {
-const isCompleted = m.status === 'completed';
-const isActive = m.status === 'active';
-const isLocked = m.status === 'locked';
+            <div class="hero-background"></div>
 
-const cardStyle = isCompleted
-? 'border-neonGreen/40 bg-neonGreen/5'
-: isActive
-? 'border-neonCyan bg-slate-900/90 shadow-cyanGlow'
-: 'border-neonPink/30 bg-slate-950/60 opacity-75';
+            <div class="container hero-content">
 
-const badgeStyle = isCompleted
-? 'bg-neonGreen/20 text-neonGreen border-neonGreen/40'
-: isActive
-? 'bg-neonCyan/20 text-neonCyan border-neonCyan/40'
-: 'bg-neonPink/15 text-neonPink border-neonPink/40';
+                <div class="hero-text">
 
-return &lt;div class="rounded-xl border ${cardStyle} p-4 flex items-center justify-between gap-3 transition">
-<div class="space-y-1">
-<div class="flex items-center gap-2">
-<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${badgeStyle}"&gt; ${isLocked ? '🔒 ' + m.tag : isCompleted ? '✓ Concluída' : '⚡ ' + m.tag}
-</span>
-<span class="text-xs font-semibold text-neonCyan">+${m.xp} XP&lt;/span&gt; &lt;/div&gt; &lt;p class="font-bold text-sm text-white"&gt;${m.title}</p>
-</div>
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        Feito para transformar sua rotina
+                    </div>
 
-${isActive ?
-<button onclick="completeMission( {idx}</span>
-:
-<span class="shrink-0 text-xs font-semibold text-neonGreen">Feito</span>
-} &lt;/div&gt;;
-}).join('');
-}
+                    <h1>
+                        Transforme tarefas
+                        <span>difíceis</span>
+                        em pequenos passos.
+                    </h1>
 
-window.completeMission = function(id) {
-const index = missions.findIndex(item => item.id === id);
-if (index === -1 || missions[index].status !== 'active') return;
-missions[index].status = 'completed';
-if (missions[index + 1]) {
-missions[index + 1].status = 'active';
-}
-renderMissions();
-};
+                    <p class="hero-description">
+                        Uma plataforma criada para ajudar pessoas com TDAH
+                        a organizar tarefas, manter o foco, desenvolver
+                        habilidades e evoluir de forma mais leve e divertida.
+                    </p>
 
-// 2. Simulador de Combos de Paixões
-const passions = ['Jogos', 'Biologia', 'Desenho', 'Código', 'Música', 'Psicologia'];
-const selected = new Set(['Jogos', 'Biologia']);
+                    <div class="hero-buttons">
+                        <a href="#planos" class="btn btn-primary">
+                            Começar gratuitamente
+                            <span>→</span>
+                        </a>
 
-const comboCatalog = {
-'Biologia+Jogos': {
-career: 'Game Designer de Simulação Ecológica / Educação Interativa',
-project: 'Criar um mini-jogo de cadeia alimentar ou evolução com regras reais.',
-course: 'Introdução a Game Engines + Ecologia Aplicada'
-},
-'Código+Desenho': {
-career: 'Creative Technologist / UI & Shader Developer',
-project: 'Fazer uma animação interativa ou site visual no navegador em 1 semana.',
-course: 'HTML/CSS/JS Criativo + Design de Interfaces'
-},
-'Jogos+Psicologia': {
-career: 'UX Researcher / Designer de Sistemas Comportamentais',
-project: 'Mapear loops de recompensa e atenção em mini-desafios.',
-course: 'Psicologia Cognitiva + Design Centrado no Usuário'
-}
-};
+                        <a href="#como-funciona" class="btn btn-secondary">
+                            Como funciona
+                        </a>
+                    </div>
 
-function renderPassions() {
-const box = document.getElementById('passion-tags');
-box.innerHTML = passions.map(p => {
-const active = selected.has(p);
-return &lt;button type="button" onclick="togglePassion('${p}')"
-class="px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${ active ? 'bg-neonCyan/20 text-neonCyan border-neonCyan shadow-cyanGlow' : 'bg-slate-900 text-slate-300 border-white/10 hover:border-neonPink/50' }"&gt; ${active ? '✦ ' : ''}${p} &lt;/button&gt;;
-}).join('');
-}
+                    <div class="hero-info">
 
-window.togglePassion = function(p) {
-if (selected.has(p)) {
-selected.delete(p);
-} else if (selected.size < 3) {
-selected.add(p);
-}
-renderPassions();
-};
+                        <div class="info-item">
+                            <strong>✓</strong>
+                            <span>Plano gratuito</span>
+                        </div>
 
-document.getElementById('btn-fuse').addEventListener('click', () => {
-const list = Array.from(selected);
-const resultEl = document.getElementById('fusion-result');
-if (list.length < 2) {
-resultEl.innerHTML = <p class="text-xs text-neonPink font-semibold"&gt;Escolha pelo menos 2 áreas para fundir.&lt;/p>;
-return;
-}
-const key = [...list].sort().join('+');
-const match = comboCatalog[key] || {
-career: Especialista Híbrido em ${list.join(' + ')}, project:Mini-projeto de 7 dias unindo ${list[0]} e ${list[1]} com entrega pública., course:Trilha prática de fundamentos em ${list.join(', ')}
-};
+                        <div class="info-item">
+                            <strong>✓</strong>
+                            <span>Microtarefas</span>
+                        </div>
 
-resultEl.innerHTML = &lt;div class="text-xs font-extrabold text-neonGreen uppercase"&gt;Combo Gerado: ${list.join(' + ')}</div>
-<p class="text-sm font-bold text-white">${match.career}&lt;/p&gt; &lt;p class="text-xs text-slate-300"&gt;&lt;strong class="text-neonCyan"&gt;Projeto real:&lt;/strong&gt; ${match.project}</p>
-<p class="text-xs text-slate-400"><strong class="text-slate-200">Estudo curto:</strong> ${match.course}&lt;/p&gt;;
-});
+                        <div class="info-item">
+                            <strong>✓</strong>
+                            <span>Gamificação</span>
+                        </div>
 
-renderMissions();
-renderPassions();
-document.getElementById('btn-fuse').click();
-</script>
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD -->
+
+                <div class="dashboard-wrapper">
+
+                    <div class="dashboard">
+
+                        <div class="dashboard-top">
+
+                            <div>
+                                <p class="small-title">Olá! 👋</p>
+                                <h3>Seu progresso</h3>
+                            </div>
+
+                            <div class="avatar">
+                                U
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-card">
+
+                            <div class="progress-header">
+                                <div>
+                                    <span>Progresso semanal</span>
+                                    <strong>72%</strong>
+                                </div>
+                            </div>
+
+                            <div class="progress-bar">
+                                <div class="progress-value"></div>
+                            </div>
+
+                            <p>
+                                Você está indo muito bem!
+                            </p>
+
+                        </div>
+
+
+                        <div class="stats">
+
+                            <div class="stat-card">
+                                <span class="stat-icon purple">⚡</span>
+                                <strong>1.240</strong>
+                                <small>XP acumulado</small>
+                            </div>
+
+                            <div class="stat-card">
+                                <span class="stat-icon green">✓</span>
+                                <strong>18</strong>
+                                <small>Tarefas concluídas</small>
+                            </div>
+
+                            <div class="stat-card">
+                                <span class="stat-icon orange">🔥</span>
+                                <strong>7</strong>
+                                <small>Dias seguidos</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="task-card">
+
+                            <div class="task-title">
+                                <span>🎯</span>
+                                <strong>Próxima microtarefa</strong>
+                            </div>
+
+                            <p>
+                                Organizar sua mesa por 5 minutos.
+                            </p>
+
+                            <button class="task-button">
+                                Começar tarefa
+                                <span>→</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card floating-card-one">
+                        <span>🔥</span>
+                        <div>
+                            <strong>7 dias</strong>
+                            <small>Sequência atual</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card-two">
+                        <span>⭐</span>
+                        <div>
+                            <strong>+120 XP</strong>
+                            <small>Nova conquista</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FUNCIONALIDADES
+        ========================== -->
+
+        <section class="section features-section" id="funcionalidades">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        FUNCIONALIDADES
+                    </span>
+
+                    <h2>
+                        Ferramentas para
+                        <span>facilitar sua rotina.</span>
+                    </h2>
+
+                    <p>
+                        Recursos pensados para transformar organização,
+                        foco e desenvolvimento pessoal em uma experiência
+                        simples e motivadora.
+                    </p>
+
+                </div>
+
+
+                <div class="features-grid">
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon purple-bg">
+                            🎯
+                        </div>
+
+                        <h3>Microtarefas</h3>
+
+                        <p>
+                            Transforme uma tarefa grande em pequenos passos
+                            simples e fáceis de começar.
+                        </p>
+
+                        <a href="#planos">
+                            Conhecer recurso →
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon blue-bg">
+                            👥
+                        </div>
+
+                        <h3>Body Doubling</h3>
+
+                        <p>
+                            Estude ou trabalhe acompanhado em salas virtuais
+                            para ajudar a manter o foco.
+                        </p>
+
+                        <a href="#planos">
+                            Conhecer recurso →
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon orange-bg">
+                            🎮
+                        </div>
+
+                        <h3>Gamificação</h3>
+
+                        <p>
+                            Ganhe XP, conquistas e mantenha sequências enquanto
+                            desenvolve seus hábitos.
+                        </p>
+
+                        <a href="#planos">
+                            Conhecer recurso →
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon green-bg">
+                            🧭
+                        </div>
+
+                        <h3>Carreira</h3>
+
+                        <p>
+                            Descubra possibilidades profissionais e acompanhe
+                            habilidades que você deseja desenvolver.
+                        </p>
+
+                        <a href="#planos">
+                            Conhecer recurso →
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon pink-bg">
+                            📊
+                        </div>
+
+                        <h3>Estatísticas</h3>
+
+                        <p>
+                            Visualize seu progresso e entenda seus hábitos
+                            ao longo do tempo.
+                        </p>
+
+                        <a href="#planos">
+                            Conhecer recurso →
+                        </a>
+
+                    </article>
+
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon cyan-bg">
+                            👨‍👩‍👧
+                        </div>
+
+                        <h3>Plano Família</h3>
+
+                        <p>
+                            Recursos para famílias acompanharem objetivos
+                            e evolução de forma responsável.
+                        </p>
+
+                        <a href="#planos">
+                            Conhecer recurso →
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             COMO FUNCIONA
+        ========================== -->
+
+        <section class="section how-section" id="como-funciona">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        COMO FUNCIONA
+                    </span>
+
+                    <h2>
+                        Comece em
+                        <span>3 passos.</span>
+                    </h2>
+
+                    <p>
+                        Uma experiência simples para você começar
+                        sem complicação.
+                    </p>
+
+                </div>
+
+
+                <div class="steps">
+
+                    <div class="step">
+
+                        <div class="step-number">
+                            01
+                        </div>
+
+                        <div class="step-line"></div>
+
+                        <div class="step-content">
+
+                            <h3>Crie seu perfil</h3>
+
+                            <p>
+                                Configure seus objetivos, interesses e
+                                preferências dentro da plataforma.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step">
+
+                        <div class="step-number">
+                            02
+                        </div>
+
+                        <div class="step-line"></div>
+
+                        <div class="step-content">
+
+                            <h3>Escolha uma microtarefa</h3>
+
+                            <p>
+                                Receba pequenas ações que ajudam você
+                                a começar sem se sentir sobrecarregado.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="step">
+
+                        <div class="step-number">
+                            03
+                        </div>
+
+                        <div class="step-content">
+
+                            <h3>Ganhe XP e evolua</h3>
+
+                            <p>
+                                Complete seus objetivos, acumule XP,
+                                acompanhe seu progresso e desbloqueie
+                                novas conquistas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PLATAFORMA
+        ========================== -->
+
+        <section class="section platform-section">
+
+            <div class="container platform-container">
+
+                <div class="platform-text">
+
+                    <span class="section-label">
+                        SUA EVOLUÇÃO
+                    </span>
+
+                    <h2>
+                        Pequenos passos.
+                        <span>Grandes conquistas.</span>
+                    </h2>
+
+                    <p>
+                        O objetivo não é fazer tudo de uma vez.
+                        É ajudar você a começar, continuar e perceber
+                        sua própria evolução.
+                    </p>
+
+                    <ul class="check-list">
+
+                        <li>
+                            <span>✓</span>
+                            Organize suas tarefas
+                        </li>
+
+                        <li>
+                            <span>✓</span>
+                            Crie objetivos pessoais
+                        </li>
+
+                        <li>
+                            <span>✓</span>
+                            Acompanhe seu progresso
+                        </li>
+
+                        <li>
+                            <span>✓</span>
+                            Desenvolva novas habilidades
+                        </li>
+
+                    </ul>
+
+                    <a href="#planos" class="btn btn-primary">
+                        Quero começar
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+
+                <div class="achievement-panel">
+
+                    <div class="achievement-header">
+                        <div>
+                            <span>Seu nível</span>
+                            <strong>Nível 12</strong>
+                        </div>
+
+                        <div class="level-badge">
+                            12
+                        </div>
+                    </div>
+
+                    <div class="level-progress">
+
+                        <div class="level-text">
+                            <span>2.480 XP</span>
+                            <span>3.000 XP</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="level-value"></div>
+                        </div>
+
+                        <small>
+                            Faltam 520 XP para o próximo nível
+                        </small>
+
+                    </div>
+
+
+                    <div class="achievements">
+
+                        <h4>Conquistas recentes</h4>
+
+                        <div class="achievement">
+                            <div class="achievement-icon">
+                                🔥
+                            </div>
+
+                            <div>
+                                <strong>Semana consistente</strong>
+                                <small>7 dias seguidos</small>
+                            </div>
+
+                            <span>+100 XP</span>
+                        </div>
+
+
+                        <div class="achievement">
+                            <div class="achievement-icon">
+                                🎯
+                            </div>
+
+                            <div>
+                                <strong>Foco total</strong>
+                                <small>10 tarefas concluídas</small>
+                            </div>
+
+                            <span>+150 XP</span>
+                        </div>
+
+
+                        <div class="achievement">
+                            <div class="achievement-icon">
+                                ⭐
+                            </div>
+
+                            <div>
+                                <strong>Primeira conquista</strong>
+                                <small>Perfil completo</small>
+                            </div>
+
+                            <span>+50 XP</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PLANOS
+        ========================== -->
+
+        <section class="section pricing-section" id="planos">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        PLANOS
+                    </span>
+
+                    <h2>
+                        Comece gratuitamente.
+                        <span>Evolua quando quiser.</span>
+                    </h2>
+
+                    <p>
+                        Escolha o plano que melhor combina com sua rotina.
+                    </p>
+
+                </div>
+
+
+                <div class="pricing-grid">
+
+
+                    <!-- FREE -->
+
+                    <article class="pricing-card">
+
+                        <div class="pricing-top">
+
+                            <span class="plan-name">
+                                Gratuito
+                            </span>
+
+                            <p>
+                                Para começar a organizar sua rotina.
+                            </p>
+
+                            <div class="price">
+                                <small>R$</small>
+                                0
+                                <span>/mês</span>
+                            </div>
+
+                        </div>
+
+                        <a href="#" class="price-button outline-button">
+                            Começar grátis
+                        </a>
+
+                        <div class="plan-features">
+
+                            <h4>Inclui:</h4>
+
+                            <ul>
+                                <li>✓ Teste de perfil</li>
+                                <li>✓ 3 microtarefas por dia</li>
+                                <li>✓ Sistema básico de XP</li>
+                                <li>✓ Perfil pessoal</li>
+                                <li>✓ Acompanhamento básico</li>
+                            </ul>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PRO -->
+
+                    <article class="pricing-card featured">
+
+                        <div class="popular">
+                            MAIS POPULAR
+                        </div>
+
+                        <div class="pricing-top">
+
+                            <span class="plan-name">
+                                Pro
+                            </span>
+
+                            <p>
+                                Para quem quer evoluir todos os dias.
+                            </p>
+
+                            <div class="price">
+                                <small>R$</small>
+                                29,90
+                                <span>/mês</span>
+                            </div>
+
+                        </div>
+
+                        <a href="#" class="price-button">
+                            Começar Pro
+                        </a>
+
+                        <div class="plan-features">
+
+                            <h4>Tudo do gratuito +</h4>
+
+                            <ul>
+                                <li>✓ Microtarefas ilimitadas</li>
+                                <li>✓ Body Doubling ilimitado</li>
+                                <li>✓ XP e estatísticas completas</li>
+                                <li>✓ Ferramenta de carreira</li>
+                                <li>✓ Mais conquistas</li>
+                                <li>✓ Recursos exclusivos</li>
+                            </ul>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- FAMÍLIA -->
+
+                    <article class="pricing-card">
+
+                        <div class="pricing-top">
+
+                            <span class="plan-name">
+                                Família
+                            </span>
+
+                            <p>
+                                Para famílias que querem acompanhar
+                                o desenvolvimento.
+                            </p>
+
+                            <div class="price">
+                                <small>R$</small>
+                                59,90
+                                <span>/mês</span>
+                            </div>
+
+                        </div>
+
+                        <a href="#" class="price-button outline-button">
+                            Escolher Família
+                        </a>
+
+                        <div class="plan-features">
+
+                            <h4>Tudo do Pro +</h4>
+
+                            <ul>
+                                <li>✓ Contas conectadas</li>
+                                <li>✓ Acompanhamento familiar</li>
+                                <li>✓ Trilhas de desenvolvimento</li>
+                                <li>✓ Progresso por perfil</li>
+                                <li>✓ Recursos para famílias</li>
+                            </ul>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             B2B
+        ========================== -->
+
+        <section class="business-section">
+
+            <div class="container business-container">
+
+                <div>
+
+                    <span class="section-label light">
+                        PARA INSTITUIÇÕES
+                    </span>
+
+                    <h2>
+                        Leve o Projeto TDAH
+                        para sua escola ou empresa.
+                    </h2>
+
+                    <p>
+                        Ofereça ferramentas de organização, foco e
+                        desenvolvimento para alunos, colaboradores
+                        e comunidades.
+                    </p>
+
+                </div>
+
+                <a href="#" class="btn business-button">
+                    Conhecer solução B2B
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CTA
+        ========================== -->
+
+        <section class="cta-section">
+
+            <div class="container cta-container">
+
+                <div class="cta-icon">
+                    ✓
+                </div>
+
+                <h2>
+                    Seu próximo passo
+                    começa agora.
+                </h2>
+
+                <p>
+                    Comece gratuitamente e descubra uma forma mais
+                    simples de organizar sua rotina.
+                </p>
+
+                <a href="#planos" class="btn btn-white">
+                    Criar minha conta
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="#inicio" class="logo footer-logo">
+                    <span class="logo-icon">✓</span>
+                    <span>Projeto<span>TDAH</span></span>
+                </a>
+
+                <p>
+                    Pequenos passos para uma rotina mais leve,
+                    organizada e produtiva.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Plataforma</h4>
+
+                <a href="#funcionalidades">Funcionalidades</a>
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#planos">Planos</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Recursos</h4>
+
+                <a href="#">Microtarefas</a>
+                <a href="#">Body Doubling</a>
+                <a href="#">Carreira</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Empresa</h4>
+
+                <a href="#">Sobre o projeto</a>
+                <a href="#">Contato</a>
+                <a href="#">Privacidade</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="container footer-bottom-content">
+
+                <span>
+                    © 2026 Projeto TDAH. Todos os direitos reservados.
+                </span>
+
+                <span>
+                    Desenvolvido para tornar a rotina mais simples.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
 </body>
 </html>
